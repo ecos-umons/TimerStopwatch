@@ -30,15 +30,16 @@ for a tutorial on YouTube that explains (a slightly older version of) this examp
 
 The code can be compiled, tested and executed with maven:
 
-- "mvn compile" to only compile the code
-- "mvn test" to compile and test
-- "mvn package" to compile, test and create a jar file
-- "mvn install" to additionally execute the code
+- `mvn compile` to only compile the code
+- `mvn test` to compile and test
+- `mvn package` to compile, test and create a jar file
+- `mvn install` to additionally execute the code
+- `mvn exec:java` to execute the code
 
 ## Built With
 
 *  [Maven](https://maven.apache.org/) - an open source build automation and dependency management tool
-*  [JUnit 6](https://junit.org/) - a unit testing framework for Java
+*  [JUnit](https://junit.org/) - a unit testing framework for Java
 
 ## License
 
