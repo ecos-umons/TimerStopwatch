@@ -34,6 +34,10 @@ public class Context implements EventListener {
     	// uses Java reflection mechanism; 
     }
     
+    public boolean isRinging() {
+    	return AbstractTimer.getRing();
+    }
+
     public String getModeText() { 
     	return currentState.getMode().name();
     	}
