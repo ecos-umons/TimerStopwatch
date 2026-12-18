@@ -21,6 +21,8 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.GridLayout;
 import java.awt.RenderingHints;
+import java.io.Serial;
+import java.util.List;
 
 /**
  * @author tommens
@@ -34,9 +36,9 @@ import java.awt.RenderingHints;
  */
 public class SwingGUI extends HeadlessGUI {
 
-    private static final Color BACKGROUND = new Color(0x1E, 0x22, 0x2B);
-    private static final Color SCREEN     = new Color(0x0F, 0x14, 0x12);
-    private static final Color ACCENT     = new Color(0x4F, 0xC3, 0xF7);
+    private static final Color BACKGROUND = new Color(0x1E222B);
+    private static final Color SCREEN     = new Color(0x0F1412);
+    private static final Color ACCENT     = new Color(0x4FC3F7);
 
     public SwingGUI(EventListener o) { super(o); }
 
@@ -44,8 +46,8 @@ public class SwingGUI extends HeadlessGUI {
     protected void initGUI() {
         super.initGUI(); // creates b1, b2, b3, myText1, myText2, myText3
 
-        JFrame myFrame = new JFrame("Chronometer");
-        JPanel root = new JPanel(new BorderLayout(0, 16));
+        var myFrame = new JFrame("Chronometer");
+        var root = new JPanel(new BorderLayout(0, 16));
         root.setBackground(BACKGROUND);
         root.setBorder(BorderFactory.createEmptyBorder(18, 18, 18, 18));
 
@@ -54,7 +56,7 @@ public class SwingGUI extends HeadlessGUI {
         myText2.setForeground(ACCENT);
         myText3.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
         myText3.setForeground(ACCENT);
-        JPanel header = new JPanel(new BorderLayout());
+        var header = new JPanel(new BorderLayout());
         header.setOpaque(false);
         header.add(myText2, BorderLayout.WEST);
         header.add(myText3, BorderLayout.EAST);
@@ -63,21 +65,21 @@ public class SwingGUI extends HeadlessGUI {
         myText1.setHorizontalAlignment(SwingConstants.CENTER);
         myText1.setFont(new Font(Font.MONOSPACED, Font.BOLD, 34));
         myText1.setForeground(ACCENT);
-        RoundedPanel screen = new RoundedPanel();
+        var screen = new RoundedPanel();
         screen.setLayout(new BorderLayout());
         screen.setBorder(BorderFactory.createEmptyBorder(28, 24, 28, 24));
         screen.setPreferredSize(new Dimension(460, 120));
         screen.add(myText1, BorderLayout.CENTER);
 
-        JPanel centre = new JPanel(new BorderLayout(0, 10));
+        var centre = new JPanel(new BorderLayout(0, 10));
         centre.setOpaque(false);
         centre.add(header, BorderLayout.NORTH);
         centre.add(screen, BorderLayout.CENTER);
 
         // the three buttons, next to each other
-        JPanel buttons = new JPanel(new GridLayout(1, 3, 12, 0));
+        var buttons = new JPanel(new GridLayout(1, 3, 12, 0));
         buttons.setOpaque(false);
-        for (JButton b : new JButton[]{b1, b2, b3}) {
+        for (JButton b : List.of(b1, b2, b3)) {
             styleButton(b);
             buttons.add(b);
         }
@@ -107,11 +109,14 @@ public class SwingGUI extends HeadlessGUI {
 
     /** A dark panel with rounded corners and an outline, used as the display screen. */
     private static class RoundedPanel extends JPanel {
+        @Serial
+        private static final long serialVersionUID = 1L;
+
         RoundedPanel() { setOpaque(false); }
 
         @Override
         protected void paintComponent(Graphics g) {
-            Graphics2D g2 = (Graphics2D) g.create();
+            var g2 = (Graphics2D) g.create();
             g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
             g2.setColor(SCREEN);
             g2.fillRoundRect(1, 1, getWidth() - 3, getHeight() - 3, 24, 24);
@@ -127,8 +132,8 @@ public class SwingGUI extends HeadlessGUI {
     private static class RoundedButtonUI extends BasicButtonUI {
         @Override
         public void paint(Graphics g, JComponent c) {
-            AbstractButton b = (AbstractButton) c;
-            Graphics2D g2 = (Graphics2D) g.create();
+            if (!(c instanceof AbstractButton b)) return; // only buttons are painted
+            var g2 = (Graphics2D) g.create();
             g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
             g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
 
@@ -144,7 +149,7 @@ public class SwingGUI extends HeadlessGUI {
             g2.setFont(b.getFont());
             g2.setColor(BACKGROUND);
             FontMetrics fm = g2.getFontMetrics();
-            String text = b.getText();
+            var text = b.getText();
             g2.drawString(text, (w - fm.stringWidth(text)) / 2,
                           (h - fm.getHeight()) / 2 + fm.getAscent());
             g2.dispose();
