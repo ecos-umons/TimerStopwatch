@@ -10,7 +10,7 @@
 Java implementation of a statechart with Timer and Stopwatch functionality.
 This repository contains a simple example used for teaching purposes by Tom Mens at the University of Mons.
 The example is an event-based application for a timer and stopwatch. It can be controlled through 3 buttons/events.
-The example comes with UML class diagrams (created with [PlantUML](https://plantuml.com/), see the `.puml` files in the `models` directory) and executable statechart models (made with Itemis Create).
+The example comes with UML class diagrams (created with [PlantUML](https://plantuml.com/), see the `.puml` files in `models/class-diagram`) and executable statechart models (made with Itemis Create, in `models/statechart`).
 
 The aim of the example is to illustrate how to model composite statecharts, 
 how to implement them in Java in object-oriented style using the State Design Pattern,
