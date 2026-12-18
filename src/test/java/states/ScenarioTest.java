@@ -85,7 +85,7 @@ class ScenarioTest {
 	  c.tick();
 	  assertSame(IdleTimer.Instance(), c.currentState);
 	  assertEquals(2, c.getMemTimer(),"value of memTimer ");
-	  assertEquals(0, c.getTimer(),"value of timer ");
+	  assertEquals(2, c.getTimer(),"value of timer "); // reset to memTimer when leaving T_Active
 	  }
 
 }

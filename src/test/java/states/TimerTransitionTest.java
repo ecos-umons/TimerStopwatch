@@ -130,6 +130,24 @@ class TimerTransitionTest {
 		assertEquals(3, c.getMemTimer()); // memTimer is remembered
 	}
 
+	@Test
+	void testActiveTimerRightResetsTimerToMemTimer() {
+		// T_Active --C.right / C.timer = C.memTimer--> Idle
+		setMemTimer(c, 3);
+		c.up();
+		c.tick(); // RunningTimer with timer = 2
+		c.right();
+		assertSame(IdleTimer.Instance(), c.currentState);
+		assertEquals(3, c.getTimer());
+		c.up();
+		c.tick();
+		c.tick();
+		c.tick(); // timer = 0, so the timer is ringing
+		assertSame(RingingTimer.Instance(), c.currentState);
+		c.right();
+		assertEquals(3, c.getTimer());
+	}
+
 	// ---------- PausedTimer ----------
 
 	@Test

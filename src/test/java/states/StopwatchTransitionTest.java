@@ -124,6 +124,22 @@ class StopwatchTransitionTest {
 	}
 
 	@Test
+	void testLapTimeKeptWhenReturningThroughHistory() {
+		// the lap time is recorded by the transition RunningStopwatch --up--> LaptimeStopwatch,
+		// so it is not changed when LaptimeStopwatch is re-entered through the history state
+		c.up();
+		c.tick();
+		c.tick();
+		c.up(); // LaptimeStopwatch, with lapTime = 2
+		c.tick(); // totalTime = 3, while lapTime = 2 remains displayed
+		c.left(); // go to timer mode
+		c.left(); // back to stopwatch mode, through the history state
+		assertSame(LaptimeStopwatch.Instance(), c.currentState);
+		assertEquals(2, c.getLapTime());
+		assertEquals(3, c.getTotalTime());
+	}
+
+	@Test
 	void testLaptimeStopwatchRightHasNoEffect() {
 		c.up();
 		c.up();

@@ -24,8 +24,7 @@ public class LaptimeStopwatch extends ActiveStopwatch {
     @Override
     protected void entry(Context c) {
         super.entry(c);
-        c.setLapTime(c.getTotalTime());
-        c.setLapTimeout(LAP_TIMEOUT);
+        c.setLapTimeout(LAP_TIMEOUT); // the timeout restarts on each entry, also through the history state
     }
 
     @Override

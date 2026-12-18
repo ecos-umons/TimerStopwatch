@@ -12,6 +12,7 @@ public class RunningStopwatch extends ActiveStopwatch {
 
     @Override
     public ClockState up(Context c) {
+        c.setLapTime(c.getTotalTime()); // the action of the transition records the lap time
         return transition(c, LaptimeStopwatch.Instance());
     }
     @Override

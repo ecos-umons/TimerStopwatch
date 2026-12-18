@@ -14,6 +14,7 @@ public abstract class ActiveTimer extends AbstractTimer {
     // which will be inherited by all its substates
     @Override
     public ClockState right(Context c) {
+        c.setTimer(c.getMemTimer()); // the action of the transition resets the timer
         return transition(c, IdleTimer.Instance());
     }
     @Override

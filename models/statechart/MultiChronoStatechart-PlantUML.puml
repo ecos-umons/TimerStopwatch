@@ -1,0 +1,89 @@
+@startuml MultiChronoStatechart-PlantUML
+' UML statechart of the chronometer, consistent with the Java implementation in src/main/java.
+' It is based on the Itemis Create (Yakindu) model multiChrono.sct, with two differences
+' to follow the Java implementation (neither of them changes the behaviour):
+'   - Running and Laptime of the Stopwatch are grouped in a composite state S_Active,
+'     like the class ActiveStopwatch (the .sct model has no such composite state);
+'   - Running --> Ringing has guard [C.timer <= 0], as in the Java code
+'     (the .sct model uses [C.timer==0], which is equivalent here, but less robust).
+' In the Java code, one tick corresponds to 1 s ("every 1 s", "after 5 s").
+'
+' States of the statechart and the corresponding Java classes:
+'   Timer = AbstractTimer, Idle = IdleTimer, SetTimer = SetTimer, T_Active = ActiveTimer,
+'   Running (timer) = RunningTimer, Paused = PausedTimer, Ringing = RingingTimer,
+'   Stopwatch = AbstractStopwatch, Reset = ResetStopwatch, S_Active = ActiveStopwatch,
+'   Running (stopwatch) = RunningStopwatch, Laptime = LaptimeStopwatch
+'
+' Rendering (with PlantUML and librsvg):
+'   java -jar plantuml.jar -tsvg models/statechart/MultiChronoStatechart-PlantUML.puml
+'   rsvg-convert -f pdf -o models/statechart/MultiChronoStatechart-PlantUML.pdf models/statechart/MultiChronoStatechart-PlantUML.svg
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam backgroundColor white
+skinparam stateBackgroundColor white
+skinparam stateBorderColor black
+skinparam stateArrowColor black
+skinparam noteBackgroundColor white
+skinparam noteBorderColor black
+skinparam roundCorner 15
+
+[*] --> Timer
+
+state Timer {
+  [*] --> Idle
+
+  state Idle
+  state SetTimer : every 1 s / C.memTimer = C.memTimer + 1
+
+  state T_Active {
+    [*] --> T_Running
+    state "Running" as T_Running : every 1 s / C.timer = C.timer - 1
+    state Paused
+    state Ringing : entry / C.ring = true\nexit / C.ring = false
+
+    T_Running --> Paused : C.up
+    Paused --> T_Running : C.up
+    T_Running --> Ringing : [C.timer <= 0]
+  }
+
+  Idle --> SetTimer : C.right
+  SetTimer --> Idle : C.right
+  SetTimer --> SetTimer : C.up / C.memTimer = C.memTimer + 5
+  SetTimer --> SetTimer : C.left / C.memTimer = 0
+  Idle --> T_Active : C.up [C.memTimer > 0] /\nC.timer = C.memTimer
+  T_Active --> Idle : C.right /\nC.timer = C.memTimer
+
+  [H*] --> Idle
+
+  note right of SetTimer
+    with UML's "inner first"
+    semantics, this transition
+    C.left takes precedence over
+    the transition C.left going
+    to the history state of Stopwatch.
+  end note
+}
+
+state Stopwatch {
+  state Reset : entry / C.totalTime = 0;\n          C.lapTime = 0
+  state S_Active {
+    state "Running" as S_Running : every 1 s / C.totalTime = C.totalTime + 1
+    state Laptime : every 1 s / C.totalTime = C.totalTime + 1
+    [*] --> S_Running
+    S_Running --> Laptime : C.up / C.lapTime = C.totalTime
+    Laptime --> S_Running : C.up
+    Laptime --> S_Running : after 5 s
+  }
+
+  Reset --> S_Active : C.up
+  S_Running --> Reset : C.right
+
+  [H*] --> Reset
+}
+
+Timer --> Stopwatch[H*] : C.left
+Stopwatch --> Timer[H*] : C.left
+
+@enduml
