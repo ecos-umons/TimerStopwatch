@@ -16,14 +16,18 @@ public abstract class AbstractTimer extends ClockState {
 	// need to be shared between all Timer substates.
 	protected static int timer;
 	protected static int memTimer;
+	// ring is true while the timer is in the Ringing state
+	protected static boolean ring;
 
     // these getters are needed for testing purposes
 	public static int getTimer() {return timer;}
 	public static int getMemTimer() {return memTimer;}
+	public static boolean getRing() {return ring;}
 
 	public static void resetInitialValues() {
     	timer = 0;
     	memTimer = 0;
+    	ring = false;
     }
 
 	// use Singleton design pattern

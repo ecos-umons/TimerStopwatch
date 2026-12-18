@@ -42,6 +42,12 @@
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
         <version>${maven.surefire.version}</version>
+        <configuration>
+          <systemPropertyVariables>
+            <!-- run all tests without a screen, as on the GitHub Actions servers -->
+            <java.awt.headless>true</java.awt.headless>
+          </systemPropertyVariables>
+        </configuration>
       </plugin>
 
       <plugin>
