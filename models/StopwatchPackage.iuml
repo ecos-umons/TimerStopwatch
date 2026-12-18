@@ -1,0 +1,51 @@
+' Package states.stopwatch: classes of this package, their generalisations and their singleton instances.
+' Included by MultiChronoCD.puml and by the partial class diagram of this package.
+
+package states {
+  package stopwatch {
+    class RunningStopwatch {
+      -RunningStopwatch()
+      +{static} Instance()
+      +up(Context)
+      +getUpText()
+      +right(Context)
+      +getRightText()
+      #doIt(Context)
+      +getDisplayString(Context)
+    }
+    class LaptimeStopwatch {
+      ~{static} LAP_TIMEOUT : int = 5
+      -LaptimeStopwatch()
+      +{static} Instance()
+      +up(Context)
+      +getUpText()
+      #entry(Context)
+      #doIt(Context)
+      +getDisplayString(Context)
+    }
+    class ResetStopwatch {
+      -ResetStopwatch()
+      +{static} Instance()
+      +up(Context)
+      +getUpText()
+      #entry(Context)
+      +getDisplayString(Context)
+    }
+    abstract class ActiveStopwatch {
+      +{static} Instance()
+    }
+    abstract class AbstractStopwatch {
+      +{static} Instance()
+      +left(Context)
+      +getMode()
+    }
+  }
+}
+
+RunningStopwatch -down-|> ActiveStopwatch
+LaptimeStopwatch -down-|> ActiveStopwatch
+ResetStopwatch -down-|> AbstractStopwatch
+ActiveStopwatch -down-|> AbstractStopwatch
+RunningStopwatch x--> "-INSTANCE\n1" RunningStopwatch
+LaptimeStopwatch x--> "-INSTANCE\n1" LaptimeStopwatch
+ResetStopwatch x--> "-INSTANCE\n1" ResetStopwatch

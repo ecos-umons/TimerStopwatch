@@ -1,0 +1,131 @@
+@startuml MultiChronoCD
+' UML class diagram documenting the Java code in src/main/java.
+' Complete class diagram; TimerCD.puml and StopwatchCD.puml focus on a single package.
+
+!include CDStyle.iuml
+!include StopwatchPackage.iuml
+!include TimerPackage.iuml
+
+package states {
+
+  abstract class ClockState {
+    +{abstract} left(Context)
+    +getLeftText()
+    +up(Context)
+    +getUpText()
+    +right(Context)
+    +getRightText()
+    +{abstract} getDisplayString(Context)
+    +{abstract} getMode()
+    #transition(Context, ClockState)
+    #entry(Context)
+    #exit(Context)
+    #doIt(Context)
+  }
+
+  class Context {
+    -memTimer : int
+    -timer : int
+    -ring : boolean
+    -totalTime : int
+    -lapTime : int
+    -lapTimeout : int
+    +Context()
+    +left()
+    +up()
+    +right()
+    +tick()
+    +getDisplayText()
+    +getStateText()
+    +getModeText()
+    +getLeftText()
+    +getUpText()
+    +getRightText()
+    +isRinging()
+    .. getters and setters of the variables and history states ..
+    +getMemTimer(), +setMemTimer(int)
+    +getTimer(), +setTimer(int)
+    +setRing(boolean)
+    +getTotalTime(), +setTotalTime(int)
+    +getLapTime(), +setLapTime(int)
+    +getLapTimeout(), +setLapTimeout(int)
+    +getTimerHistory(), +setTimerHistory(AbstractTimer)
+    +getStopwatchHistory(), +setStopwatchHistory(AbstractStopwatch)
+  }
+
+  interface EventListener <<Interface>> {
+    +left()
+    +up()
+    +right()
+  }
+
+  enum Mode <<enumeration>> {
+    timer
+    stopwatch
+  }
+}
+
+package gui {
+  class HeadlessGUI {
+    +b1 : JButton
+    +b2 : JButton
+    +b3 : JButton
+    +myText1 : JLabel
+    +myText2 : JLabel
+    +myText3 : JLabel
+    +HeadlessGUI(EventListener)
+    #initGUI()
+    #addEventListener()
+    +updateUI(Context)
+    #beep()
+  }
+  class SwingGUI {
+    +SwingGUI(EventListener)
+    #initGUI()
+    #beep()
+    -styleButton(JButton)
+  }
+  class ConsoleUI {
+    ~{static} HELP : String
+    +ConsoleUI(Context, PrintStream)
+    +statusLine()
+    +printStatus()
+    +handle(String)
+    +run(BufferedReader)
+  }
+}
+
+class ChronometerMain {
+  ~{static} TICK_PERIOD_MS : int = 100
+  ~{static} USAGE : String
+  ~ChronometerMain(Context, HeadlessGUI)
+  ~step()
+  ~start(int)
+  +{static} main(String[])
+  -{static} startGUI()
+  -{static} startConsole()
+}
+
+' ---------- generalisations (subclasses are drawn above their superclass) ----------
+AbstractStopwatch -down-|> ClockState
+
+AbstractTimer -down-|> ClockState
+
+Context .right.|> EventListener
+SwingGUI -down-|> HeadlessGUI
+
+' ---------- singletons: each concrete state has exactly one instance ----------
+
+' ---------- associations ----------
+Context x-left-> "+currentState\n1" ClockState
+Context x--> "-timerHistory\n1" AbstractTimer
+Context x--> "-stopwatchHistory\n1" AbstractStopwatch
+
+HeadlessGUI x--> "&#35;observer\n1" EventListener
+ConsoleUI x--> "-c\n1" Context
+ChronometerMain x--> "-c\n1" Context
+ChronometerMain x--> "-g\n1" HeadlessGUI
+ChronometerMain ..> SwingGUI : <<create>>
+ChronometerMain ..> ConsoleUI : <<create>>
+
+@enduml

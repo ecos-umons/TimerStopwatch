@@ -1,0 +1,21 @@
+' Visual style of the class diagrams, close to the original Visual Paradigm diagrams.
+' Rendering (with PlantUML and librsvg), for each diagram X in models/:
+'   java -jar plantuml.jar -tsvg models/X.puml && rsvg-convert -f pdf -o models/X.pdf models/X.svg
+
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam classBackgroundColor white
+skinparam classBorderColor black
+skinparam packageBackgroundColor white
+skinparam packageBorderColor black
+skinparam arrowColor black
+skinparam stereotypeFontColor black
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam classAttributeIconSize 0
+skinparam packageStyle folder
+skinparam nodesep 45
+skinparam ranksep 40
+hide circle
+hide empty fields
+hide empty methods

@@ -1,0 +1,10 @@
+@startuml TimerCD
+' Partial class diagram, focusing on one package; see MultiChronoCD.puml for the complete diagram.
+!include CDStyle.iuml
+!include TimerPackage.iuml
+
+' the superclass outside this package, shown without its members
+abstract class states.ClockState
+hide states.ClockState members
+AbstractTimer -down-|> states.ClockState
+@enduml

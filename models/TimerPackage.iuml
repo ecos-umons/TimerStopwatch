@@ -1,0 +1,73 @@
+' Package states.timer: classes of this package, their generalisations and their singleton instances.
+' Included by MultiChronoCD.puml and by the partial class diagram of this package.
+
+package states {
+  package timer {
+    class RunningTimer {
+      -RunningTimer()
+      +{static} Instance()
+      +up(Context)
+      +getUpText()
+      +getRightText()
+      #doIt(Context)
+      +getDisplayString(Context)
+    }
+    class RingingTimer {
+      -RingingTimer()
+      +{static} Instance()
+      #entry(Context)
+      #exit(Context)
+      +getDisplayString(Context)
+    }
+    class PausedTimer {
+      -PausedTimer()
+      +{static} Instance()
+      +up(Context)
+      +getUpText()
+      +getDisplayString(Context)
+    }
+    class IdleTimer {
+      -IdleTimer()
+      +{static} Instance()
+      +up(Context)
+      +getUpText()
+      +right(Context)
+      +getRightText()
+      +getDisplayString(Context)
+    }
+    class SetTimer {
+      -SetTimer()
+      +{static} Instance()
+      +left(Context)
+      +getLeftText()
+      +up(Context)
+      +getUpText()
+      +right(Context)
+      +getRightText()
+      #doIt(Context)
+      +getDisplayString(Context)
+    }
+    abstract class ActiveTimer {
+      +{static} Instance()
+      +right(Context)
+      +getRightText()
+    }
+    abstract class AbstractTimer {
+      +{static} Instance()
+      +left(Context)
+      +getMode()
+    }
+  }
+}
+
+RunningTimer -down-|> ActiveTimer
+RingingTimer -down-|> ActiveTimer
+PausedTimer -down-|> ActiveTimer
+IdleTimer -down-|> AbstractTimer
+SetTimer -down-|> AbstractTimer
+ActiveTimer -down-|> AbstractTimer
+RunningTimer x--> "-INSTANCE\n1" RunningTimer
+RingingTimer x--> "-INSTANCE\n1" RingingTimer
+PausedTimer x--> "-INSTANCE\n1" PausedTimer
+IdleTimer x--> "-INSTANCE\n1" IdleTimer
+SetTimer x--> "-INSTANCE\n1" SetTimer
