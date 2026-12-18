@@ -42,6 +42,11 @@ public class ChronometerMain {
         return timer;
     }
 
+    // In the statechart, one tick lasts 1 second ("every 1 s", "after 5 s").
+    // For demonstration and testing purposes, the application runs 10 times faster:
+    // one tick lasts 100 milliseconds. Use 1000 to run in real time.
+    static final int TICK_PERIOD_MS = 100;
+
     static final String USAGE = "Usage: ChronometerMain [--gui | --console]";
 
     public static void main(String[] args) {
@@ -58,7 +63,7 @@ public class ChronometerMain {
         SwingUtilities.invokeLater(() -> {
             Context c = new Context(); // create the state machine context
             SwingGUI g = new SwingGUI(c); // create the GUI and pass it the context
-            new ChronometerMain(c, g).start(100); // and start running with a period of 100 millisecs
+            new ChronometerMain(c, g).start(TICK_PERIOD_MS); // and start running, with one tick per period
         });
     }
 

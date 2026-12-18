@@ -1,29 +1,32 @@
 package states.timer;
 
+import states.Context;
+
 public class RingingTimer extends ActiveTimer {
- 	
-	// use Singleton design pattern
-	private RingingTimer() {}; // make constructor invisible to clients
+
+    // use Singleton design pattern
+    private RingingTimer() {} // make constructor invisible to clients
     private static RingingTimer instance = null;
     public static RingingTimer Instance() {
-        if(instance == null) instance = new RingingTimer();        
+        if (instance == null) instance = new RingingTimer();
         return instance;
     }
-    
+
     @Override
-    protected void entry() {
-        super.entry();
-        ring = true;
+    protected void entry(Context c) {
+        super.entry(c);
+        c.setRing(true);
     }
 
     @Override
-    protected void exit() {
-        super.exit();
-        ring = false;
+    protected void exit(Context c) {
+        super.exit(c);
+        c.setRing(false);
     }
 
-    public String getDisplayString() {
+    @Override
+    public String getDisplayString(Context c) {
         return "Time's up !";
     }
-    
+
 }

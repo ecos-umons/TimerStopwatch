@@ -9,13 +9,12 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class StopwatchTests {
 
-	private static Context context;
+	private Context context;
 	private ClockState current, newState;
 
 	@BeforeEach
 	void setup() {
         context = new Context(); // create the state machine context
-        AbstractStopwatch.resetInitialValues();
         context.currentState = AbstractStopwatch.Instance();
 	}
 		
@@ -30,8 +29,8 @@ class StopwatchTests {
 		
 	    assertEquals(Mode.stopwatch, current.getMode());
 	    assertSame(ResetStopwatch.Instance(), current);
-	    assertEquals(0, AbstractStopwatch.getTotalTime(),"For the value of totalTime we ");
-	    assertEquals(0, AbstractStopwatch.getLapTime(),"For the value of lapTime we ");
+	    assertEquals(0, context.getTotalTime(),"For the value of totalTime we ");
+	    assertEquals(0, context.getLapTime(),"For the value of lapTime we ");
 	}
 
 	@org.junit.jupiter.api.Test
@@ -44,12 +43,12 @@ class StopwatchTests {
 	void testHistoryState() {
 		current = AbstractStopwatch.Instance();
 		// after processing the left() event, we should arrive in the initial state of AbstractStopwatch
-		newState = current.left();
+		newState = current.left(context);
 		assertEquals(AbstractTimer.Instance(), newState);
 		/* after another occurrence of the left() event, we should return to the original state
 		 * because we used history states		
 		 */
-		assertEquals(current, newState.left());
+		assertEquals(current, newState.left(context));
 	}
 
 }

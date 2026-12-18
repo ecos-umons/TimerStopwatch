@@ -9,6 +9,7 @@ import java.util.List;
 
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
+import static states.TestHelpers.*;
 
 import states.Context;
 import states.stopwatch.*;
@@ -31,9 +32,6 @@ class ConsoleUITest {
 	@BeforeEach
 	void setup() {
 		c = new Context();
-		//before each test, reset the timer values to avoid interference between tests:
-		AbstractTimer.resetInitialValues();
-		AbstractStopwatch.resetInitialValues();
 		bytes = new ByteArrayOutputStream();
 		ui = new ConsoleUI(c, new PrintStream(bytes, true, StandardCharsets.UTF_8));
 	}
@@ -53,13 +51,6 @@ class ConsoleUITest {
 		for (String command : commands) assertTrue(ui.handle(command), "command " + command);
 	}
 
-	// bring the timer from IdleTimer into the RingingTimer state, directly through the context
-	private void goToRingingTimer() {
-		c.right(); c.tick(); c.right(); // memTimer = 1
-		c.up(); c.tick();               // timer = 0, so RunningTimer --> RingingTimer
-		assertSame(RingingTimer.Instance(), c.currentState);
-	}
-
 	// ---------- the format of the status line ----------
 
 	@Test
@@ -76,7 +67,7 @@ class ConsoleUITest {
 	@Test
 	void testStatusLineBellWhileRinging() {
 		assertEquals(-1, ui.statusLine().indexOf(BELL));
-		goToRingingTimer();
+		goToRingingTimer(c);
 		assertEquals(BELL, ui.statusLine().charAt(ui.statusLine().length() - 1));
 		c.right(); // reset, so the timer stops ringing
 		assertEquals(-1, ui.statusLine().indexOf(BELL));
@@ -95,9 +86,9 @@ class ConsoleUITest {
 		handleAll("r"); // IdleTimer --right--> SetTimer
 		assertSame(SetTimer.Instance(), c.currentState);
 		handleAll("u"); // memTimer + 5
-		assertEquals(5, AbstractTimer.getMemTimer());
+		assertEquals(5, c.getMemTimer());
 		handleAll("l"); // reset memTimer
-		assertEquals(0, AbstractTimer.getMemTimer());
+		assertEquals(0, c.getMemTimer());
 	}
 
 	@Test
@@ -114,11 +105,11 @@ class ConsoleUITest {
 		handleAll("  RIGHT ");
 		assertSame(SetTimer.Instance(), c.currentState);
 		handleAll("Up");
-		assertEquals(5, AbstractTimer.getMemTimer());
+		assertEquals(5, c.getMemTimer());
 		handleAll("left");
-		assertEquals(0, AbstractTimer.getMemTimer());
+		assertEquals(0, c.getMemTimer());
 		handleAll("TICK  2");
-		assertEquals(2, AbstractTimer.getMemTimer());
+		assertEquals(2, c.getMemTimer());
 	}
 
 	@Test
@@ -131,17 +122,17 @@ class ConsoleUITest {
 	@Test
 	void testTickDefaultsToOneTick() {
 		handleAll("r", "t");
-		assertEquals(1, AbstractTimer.getMemTimer());
+		assertEquals(1, c.getMemTimer());
 		handleAll("tick");
-		assertEquals(2, AbstractTimer.getMemTimer());
+		assertEquals(2, c.getMemTimer());
 	}
 
 	@Test
 	void testTickWithNumberOfTicks() {
 		handleAll("r", "t 3");
-		assertEquals(3, AbstractTimer.getMemTimer());
+		assertEquals(3, c.getMemTimer());
 		handleAll("tick   4");
-		assertEquals(7, AbstractTimer.getMemTimer());
+		assertEquals(7, c.getMemTimer());
 	}
 
 	@Test
@@ -151,7 +142,7 @@ class ConsoleUITest {
 			handleAll(command);
 			assertTrue(lastLine().startsWith("Invalid"), command);
 		}
-		assertEquals(0, AbstractTimer.getMemTimer()); // no ticks have been executed
+		assertEquals(0, c.getMemTimer()); // no ticks have been executed
 	}
 
 	@Test
@@ -193,7 +184,7 @@ class ConsoleUITest {
 	void testRunStopsAtEndOfInput() {
 		ui.run(new BufferedReader(new StringReader("r\nt 2")));
 		assertSame(SetTimer.Instance(), c.currentState);
-		assertEquals(2, AbstractTimer.getMemTimer());
+		assertEquals(2, c.getMemTimer());
 	}
 
 }

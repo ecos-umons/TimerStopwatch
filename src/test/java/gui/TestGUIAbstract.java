@@ -2,7 +2,6 @@ package gui;
 
 import org.junit.jupiter.api.BeforeEach;
 import states.Context;
-import states.timer.AbstractTimer;
 
 abstract class TestGUIAbstract {
 
@@ -19,8 +18,6 @@ abstract class TestGUIAbstract {
 		// Replacing HeadlessGUI by SwingGUI in the line above should still work locally,
 		// but throws a Headless exception when running the tests on GitHub
 
-    	//before each test, reset the timer values to avoid interference between tests:
-    	AbstractTimer.resetInitialValues();
     }
 
 }

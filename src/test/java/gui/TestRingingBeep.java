@@ -2,9 +2,9 @@ package gui;
 
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
+import static states.TestHelpers.*;
 
 import states.Context;
-import states.stopwatch.AbstractStopwatch;
 import states.timer.*;
 
 /* The beep while the timer is ringing is produced by the user interface,
@@ -20,25 +20,12 @@ class TestRingingBeep {
 	@BeforeEach
 	void setup() {
 		c = new Context();
-		//before each test, reset the timer values to avoid interference between tests:
-		AbstractTimer.resetInitialValues();
-		AbstractStopwatch.resetInitialValues();
 		beeps = 0;
 		// a HeadlessGUI that counts its beeps instead of making a sound
 		g = new HeadlessGUI(c) {
 			@Override
 			protected void beep() { beeps++; }
 		};
-	}
-
-	// bring the timer from IdleTimer into the RingingTimer state
-	private void goToRingingTimer() {
-		c.right(); // IdleTimer --right--> SetTimer
-		c.tick();  // memTimer = 1
-		c.right(); // SetTimer --right--> IdleTimer
-		c.up();    // IdleTimer --up--> RunningTimer, with timer = 1
-		c.tick();  // timer = 0, so RunningTimer --> RingingTimer
-		assertSame(RingingTimer.Instance(), c.currentState);
 	}
 
 	@Test
@@ -50,7 +37,7 @@ class TestRingingBeep {
 
 	@Test
 	void testBeepOnEachUpdateWhileRinging() {
-		goToRingingTimer();
+		goToRingingTimer(c);
 		g.updateUI(c);
 		c.tick();
 		g.updateUI(c);
@@ -61,7 +48,7 @@ class TestRingingBeep {
 
 	@Test
 	void testBeepingStopsAfterReset() {
-		goToRingingTimer();
+		goToRingingTimer(c);
 		g.updateUI(c);
 		c.right(); // RingingTimer --right--> IdleTimer
 		g.updateUI(c);
@@ -73,7 +60,7 @@ class TestRingingBeep {
 	void testHeadlessGUIIsSilent() {
 		// the default HeadlessGUI does not beep, so updating it while ringing has no effect
 		HeadlessGUI silent = new HeadlessGUI(c);
-		goToRingingTimer();
+		goToRingingTimer(c);
 		assertDoesNotThrow(() -> silent.updateUI(c));
 		assertEquals("Time's up !", silent.myText1.getText());
 	}

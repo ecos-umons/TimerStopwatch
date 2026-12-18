@@ -33,7 +33,6 @@ class LoggingTest {
 	@BeforeEach
 	void setup() {
 		context = new Context(); // create the state machine context
-		AbstractTimer.resetInitialValues();
 		handler = new RecordingHandler();
 		logger.addHandler(handler);
 	}
@@ -65,7 +64,6 @@ class LoggingTest {
 	@Test
 	void testOverriddenEntryStillLogs() {
 		// LaptimeStopwatch overrides entry(), but should still log that it is being entered
-		AbstractStopwatch.resetInitialValues();
 		context.currentState = RunningStopwatch.Instance();
 		context.up(); // RunningStopwatch --up--> LaptimeStopwatch
 		assertSame(LaptimeStopwatch.Instance(), context.currentState);

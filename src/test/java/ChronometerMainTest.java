@@ -3,9 +3,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import states.Context;
-import states.stopwatch.AbstractStopwatch;
 import states.stopwatch.RunningStopwatch;
-import states.timer.AbstractTimer;
 
 import javax.swing.SwingUtilities;
 import java.io.ByteArrayInputStream;
@@ -39,8 +37,6 @@ class ChronometerMainTest {
     @BeforeEach
     void setup() {
         c = new Context();
-        AbstractTimer.resetInitialValues();
-        AbstractStopwatch.resetInitialValues();
     }
 
     @AfterEach
@@ -94,7 +90,7 @@ class ChronometerMainTest {
 
         assertTrue(threeUpdates.await(5, TimeUnit.SECONDS), "GUI should be updated periodically");
         assertTrue(allOnEdt.get(), "all GUI updates should happen on the Event Dispatch Thread");
-        assertTrue(AbstractStopwatch.getTotalTime() >= 1, "the state machine should have been ticked");
+        assertTrue(c.getTotalTime() >= 1, "the state machine should have been ticked");
     }
 
     @Test

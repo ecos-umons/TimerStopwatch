@@ -13,8 +13,6 @@ import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 import states.Context;
-import states.stopwatch.AbstractStopwatch;
-import states.timer.AbstractTimer;
 
 /* "Golden file" test: runs a complete console session with the commands in
  * src/test/resources/console/session-input.txt, and compares the output with
@@ -37,8 +35,6 @@ class ConsoleUIGoldenTest {
 	@Test
 	void testCompleteSession() throws IOException {
 		Context c = new Context();
-		AbstractTimer.resetInitialValues();
-		AbstractStopwatch.resetInitialValues();
 		ByteArrayOutputStream bytes = new ByteArrayOutputStream();
 		ConsoleUI ui = new ConsoleUI(c, new PrintStream(bytes, true, StandardCharsets.UTF_8));
 

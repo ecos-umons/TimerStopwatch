@@ -11,10 +11,9 @@ class IdleTest {
 	
 	@BeforeEach
 	void setUp() {
-		// reset the initial values of timer to avoid inferences between different consecutive tests
+		// each test starts with a new context, whose variables have their initial values
 		context = new Context();
 		context.currentState = IdleTimer.Instance(); // because we are testing the IdleTimer state here...
-		AbstractTimer.resetInitialValues();
 	}
 
 	//The following "regression test" was added after having found a bug in the code
@@ -30,9 +29,9 @@ class IdleTest {
 		/* test whether the up event leaves us in the IdleTimer state.
 		   (upon creation of IdleTimer state, memTimer is initialised to 0,
 		   while memTimer > 0 in order to transition to ActiveTimer */
-		assertEquals(0, AbstractTimer.getTimer(),"For the value of timer we ");
-		assertEquals(0, AbstractTimer.getMemTimer(),"For the value of memTimer we ");
-		assertSame(context.currentState, context.currentState.up());		
+		assertEquals(0, context.getTimer(),"For the value of timer we ");
+		assertEquals(0, context.getMemTimer(),"For the value of memTimer we ");
+		assertSame(context.currentState, context.currentState.up(context));		
 	}
 
 	@Test
@@ -49,14 +48,14 @@ class IdleTest {
 		context.right();
 		context.tick();
 		//check that value of memTimer is no longer 0 (value of timer is still 0)
-		assertEquals(0, AbstractTimer.getTimer(),"For the value of timer we ");
-		assertEquals(1, AbstractTimer.getMemTimer(),"For the value of timer we ");
+		assertEquals(0, context.getTimer(),"For the value of timer we ");
+		assertEquals(1, context.getMemTimer(),"For the value of timer we ");
 		}
 
 	@Test
 	void testRight() {
 		// test whether the right() event brings us to the SetTimer state
-		assertSame(SetTimer.Instance(), context.currentState.right());
+		assertSame(SetTimer.Instance(), context.currentState.right(context));
 	}
 
 	@Disabled
