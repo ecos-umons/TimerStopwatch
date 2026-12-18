@@ -30,12 +30,24 @@ for a tutorial on YouTube that explains (a slightly older version of) this examp
 
 The code can be compiled, tested and executed with maven:
 
+- `mvn clean` to remove all generated files (the `target` directory), so that the next build starts from scratch
 - `mvn compile` to only compile the code
 - `mvn test` to compile and test
 - `mvn package` to compile, test and create a jar file
-- `mvn install` to additionally execute the code
-- `mvn exec:java` to execute the code with its graphical user interface (same as `mvn exec:java -Dexec.args=--gui`)
-- `mvn exec:java -Dexec.args=--console` to execute the code with its text-based console interface in the terminal (type `h` for help)
+
+### Execution instructions
+
+- `mvn compile exec:java` to compile and execute the code with its GUI (same as `mvn compile exec:java -Dexec.args=--gui`)
+- `mvn compile exec:java -Dexec.args=--console` to compile and execute the code with a console interface in the terminal (type `h` for help)
+
+The console interface reads one command per line, so it can also run a scenario of commands stored in a file.
+For example, to run the example scenario used by the tests:
+
+```
+mvn -q compile exec:java -Dexec.args=--console < src/test/resources/console/session-input.txt
+```
+
+The expected output of this scenario is in `src/test/resources/console/session-expected.txt`, where `<BELL>` denotes the bell that rings when the timer reaches 0.
 
 ## Built With
 
