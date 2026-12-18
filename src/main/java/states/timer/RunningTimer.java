@@ -7,12 +7,9 @@ import states.Context;
 public class RunningTimer extends ActiveTimer {
 
     // use Singleton design pattern
+    private static final RunningTimer INSTANCE = new RunningTimer();
     private RunningTimer() {} // make constructor invisible to clients
-    private static RunningTimer instance = null;
-    public static RunningTimer Instance() {
-        if (instance == null) instance = new RunningTimer();
-        return instance;
-    }
+    public static RunningTimer Instance() { return INSTANCE; }
 
     @Override
     public ClockState up(Context c) {
@@ -21,10 +18,8 @@ public class RunningTimer extends ActiveTimer {
     @Override
     public String getUpText() { return "pause"; }
 
-    @Override
-    public ClockState right(Context c) {
-        return transition(c, IdleTimer.Instance());
-    }
+    // the right transition to IdleTimer is inherited from ActiveTimer,
+    // but in this state its button is labelled "stop" instead of "reset"
     @Override
     public String getRightText() { return "stop"; }
 

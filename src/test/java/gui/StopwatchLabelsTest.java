@@ -3,7 +3,7 @@ package gui;
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 
-class TestStopwatchLabels extends TestGUIAbstract {
+class StopwatchLabelsTest extends AbstractGUITest {
 
     @Test
 	void testStopwatch1() {

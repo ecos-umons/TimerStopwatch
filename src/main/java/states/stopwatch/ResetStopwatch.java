@@ -6,12 +6,9 @@ import states.Context;
 public class ResetStopwatch extends AbstractStopwatch {
 
     // use Singleton design pattern
+    private static final ResetStopwatch INSTANCE = new ResetStopwatch();
     private ResetStopwatch() {} // make constructor invisible to clients
-    private static ResetStopwatch instance = null;
-    public static ResetStopwatch Instance() {
-        if (instance == null) instance = new ResetStopwatch();
-        return instance;
-    }
+    public static ResetStopwatch Instance() { return INSTANCE; }
 
     @Override
     public ClockState up(Context c) {

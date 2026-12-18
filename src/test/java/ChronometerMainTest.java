@@ -2,7 +2,9 @@ import gui.HeadlessGUI;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import states.ClockState;
 import states.Context;
+import states.RecordingHandler;
 import states.stopwatch.RunningStopwatch;
 
 import javax.swing.SwingUtilities;
@@ -11,11 +13,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.logging.Handler;
-import java.util.logging.Level;
-import java.util.logging.LogRecord;
 import java.util.logging.Logger;
 import javax.swing.Timer;
 import java.util.concurrent.CountDownLatch;
@@ -93,46 +90,47 @@ class ChronometerMainTest {
         assertTrue(c.getTotalTime() >= 1, "the state machine should have been ticked");
     }
 
-    @Test
-    void consoleArgumentStartsConsoleUI() {
+    // the text printed on System.out and System.err while running ChronometerMain.main
+    private record Output(String out, String err) {}
+
+    // run ChronometerMain.main with the given arguments, reading the given input from System.in
+    private static Output runMain(String input, String... args) {
         InputStream originalIn = System.in;
         PrintStream originalOut = System.out;
-        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        PrintStream originalErr = System.err;
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        ByteArrayOutputStream err = new ByteArrayOutputStream();
         try {
-            System.setIn(new ByteArrayInputStream("r\nq\n".getBytes(StandardCharsets.UTF_8)));
-            System.setOut(new PrintStream(bytes, true, StandardCharsets.UTF_8));
-            ChronometerMain.main(new String[] {"--console"});
+            System.setIn(new ByteArrayInputStream(input.getBytes(StandardCharsets.UTF_8)));
+            System.setOut(new PrintStream(out, true, StandardCharsets.UTF_8));
+            System.setErr(new PrintStream(err, true, StandardCharsets.UTF_8));
+            ChronometerMain.main(args);
         } finally {
             System.setIn(originalIn);
             System.setOut(originalOut);
+            System.setErr(originalErr);
         }
-        String output = bytes.toString(StandardCharsets.UTF_8);
+        return new Output(out.toString(StandardCharsets.UTF_8), err.toString(StandardCharsets.UTF_8));
+    }
+
+    @Test
+    void consoleArgumentStartsConsoleUI() {
+        String out = runMain("r\nq\n", "--console").out();
         // the console shows the initial state, and the new state after the command r
-        assertTrue(output.contains("IdleTimer"), output);
-        assertTrue(output.contains("SetTimer"), output);
+        assertTrue(out.contains("IdleTimer"), out);
+        assertTrue(out.contains("SetTimer"), out);
     }
 
     @Test
     void consoleModeDisablesStateLogging() {
         // record all messages logged by the states, while running a script in console mode
-        Logger stateLogger = Logger.getLogger("states.ClockState");
-        List<LogRecord> records = new ArrayList<>();
-        Handler handler = new Handler() {
-            @Override public void publish(LogRecord logRecord) { records.add(logRecord); }
-            @Override public void flush() {}
-            @Override public void close() {}
-        };
-        InputStream originalIn = System.in;
-        PrintStream originalOut = System.out;
+        Logger stateLogger = Logger.getLogger(ClockState.class.getName());
+        RecordingHandler handler = new RecordingHandler();
         stateLogger.addHandler(handler);
         try {
-            System.setIn(new ByteArrayInputStream("r\nr\nq\n".getBytes(StandardCharsets.UTF_8)));
-            System.setOut(new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8));
-            ChronometerMain.main(new String[] {"--console"});
-            assertTrue(records.isEmpty(), "no state transitions should be logged in console mode");
+            runMain("r\nr\nq\n", "--console");
+            assertTrue(handler.records.isEmpty(), "no state transitions should be logged in console mode");
         } finally {
-            System.setIn(originalIn);
-            System.setOut(originalOut);
             stateLogger.removeHandler(handler);
             Logger.getLogger("states").setLevel(null); // restore the default logging for the other tests
         }
@@ -140,22 +138,8 @@ class ChronometerMainTest {
 
     @Test
     void unknownArgumentPrintsUsage() {
-        InputStream originalIn = System.in;
-        PrintStream originalOut = System.out;
-        PrintStream originalErr = System.err;
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        ByteArrayOutputStream err = new ByteArrayOutputStream();
-        try {
-            System.setIn(new ByteArrayInputStream("r\nq\n".getBytes(StandardCharsets.UTF_8)));
-            System.setOut(new PrintStream(out, true, StandardCharsets.UTF_8));
-            System.setErr(new PrintStream(err, true, StandardCharsets.UTF_8));
-            ChronometerMain.main(new String[] {"--unknown"});
-        } finally {
-            System.setIn(originalIn);
-            System.setOut(originalOut);
-            System.setErr(originalErr);
-        }
-        assertTrue(err.toString(StandardCharsets.UTF_8).startsWith("Usage:"), err.toString(StandardCharsets.UTF_8));
-        assertEquals("", out.toString(StandardCharsets.UTF_8)); // neither the console nor the GUI is started
+        Output output = runMain("r\nq\n", "--unknown");
+        assertTrue(output.err().startsWith("Usage:"), output.err());
+        assertEquals("", output.out()); // neither the console nor the GUI is started
     }
 }

@@ -2,7 +2,7 @@ package states;
 
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
-import static states.TestHelpers.*;
+import static states.ContextHelpers.*;
 
 import states.stopwatch.*;
 import states.timer.*;
@@ -10,6 +10,7 @@ import states.timer.*;
 /* Tests for the boolean variable ring of the statechart specification:
  * it is set to true upon entry in the Ringing state,
  * and set to false upon exit from the Ringing state.
+ * (The initial value of ring, and its independence between contexts, are tested in ContextTest.)
  */
 class RingingTimerTest {
 
@@ -21,17 +22,8 @@ class RingingTimerTest {
 	}
 
 	@Test
-	void testInitiallyNotRinging() {
-		assertSame(IdleTimer.Instance(), c.currentState);
-		assertFalse(c.isRinging());
-	}
-
-	@Test
 	void testNotRingingWhileRunning() {
-		c.right(); // IdleTimer --right--> SetTimer
-		c.tick();
-		c.tick();  // memTimer = 2
-		c.right(); // SetTimer --right--> IdleTimer
+		setMemTimer(c, 2);
 		c.up();    // IdleTimer --up--> RunningTimer, with timer = 2
 		c.tick();  // timer = 1
 		assertSame(RunningTimer.Instance(), c.currentState);
@@ -42,15 +34,6 @@ class RingingTimerTest {
 	void testRingSetOnEntry() {
 		goToRingingTimer(c);
 		assertTrue(c.isRinging());
-	}
-
-	@Test
-	void testContextIsRinging() {
-		assertFalse(c.isRinging());
-		goToRingingTimer(c);
-		assertTrue(c.isRinging());
-		c.right(); // RingingTimer --right--> IdleTimer
-		assertFalse(c.isRinging());
 	}
 
 	@Test
@@ -86,13 +69,4 @@ class RingingTimerTest {
 		assertSame(RingingTimer.Instance(), c.currentState);
 		assertTrue(c.isRinging());
 	}
-
-	@Test
-	void testNewContextIsNotRinging() {
-		goToRingingTimer(c);
-		// the ring variable belongs to a context, so a new context is not ringing
-		assertFalse(new Context().isRinging());
-		assertTrue(c.isRinging());
-	}
-
 }

@@ -10,12 +10,9 @@ public class LaptimeStopwatch extends ActiveStopwatch {
     static final int LAP_TIMEOUT = 5;
 
     // use Singleton design pattern
+    private static final LaptimeStopwatch INSTANCE = new LaptimeStopwatch();
     private LaptimeStopwatch() {} // make constructor invisible to clients
-    private static LaptimeStopwatch instance = null;
-    public static LaptimeStopwatch Instance() {
-        if (instance == null) instance = new LaptimeStopwatch();
-        return instance;
-    }
+    public static LaptimeStopwatch Instance() { return INSTANCE; }
 
     @Override
     public ClockState up(Context c) {

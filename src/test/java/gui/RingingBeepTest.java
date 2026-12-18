@@ -2,7 +2,7 @@ package gui;
 
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
-import static states.TestHelpers.*;
+import static states.ContextHelpers.*;
 
 import states.Context;
 import states.timer.*;
@@ -11,7 +11,7 @@ import states.timer.*;
  * and not by the states of the state machine.
  * Each update of the user interface beeps once while the context is ringing.
  */
-class TestRingingBeep {
+class RingingBeepTest {
 
 	private Context c;
 	private HeadlessGUI g;

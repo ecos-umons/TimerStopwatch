@@ -3,7 +3,7 @@ package gui;
 import org.junit.jupiter.api.BeforeEach;
 import states.Context;
 
-abstract class TestGUIAbstract {
+abstract class AbstractGUITest {
 
 	protected Context c;
 	protected HeadlessGUI g;

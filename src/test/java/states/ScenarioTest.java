@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import states.stopwatch.*;
 import states.timer.*;
 
-class TestScenarios {
+class ScenarioTest {
 
 	Context c;
 	

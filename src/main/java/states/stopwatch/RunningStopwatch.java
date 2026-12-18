@@ -6,12 +6,9 @@ import states.Context;
 public class RunningStopwatch extends ActiveStopwatch {
 
     // use Singleton design pattern
+    private static final RunningStopwatch INSTANCE = new RunningStopwatch();
     private RunningStopwatch() {} // make constructor invisible to clients
-    private static RunningStopwatch instance = null;
-    public static RunningStopwatch Instance() {
-        if (instance == null) instance = new RunningStopwatch();
-        return instance;
-    }
+    public static RunningStopwatch Instance() { return INSTANCE; }
 
     @Override
     public ClockState up(Context c) {

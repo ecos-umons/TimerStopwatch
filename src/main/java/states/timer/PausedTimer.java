@@ -6,12 +6,9 @@ import states.Context;
 public class PausedTimer extends ActiveTimer {
 
     // use Singleton design pattern
+    private static final PausedTimer INSTANCE = new PausedTimer();
     private PausedTimer() {} // make constructor invisible to clients
-    private static PausedTimer instance = null;
-    public static PausedTimer Instance() {
-        if (instance == null) instance = new PausedTimer();
-        return instance;
-    }
+    public static PausedTimer Instance() { return INSTANCE; }
 
     @Override
     public ClockState up(Context c) {

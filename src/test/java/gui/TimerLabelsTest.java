@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import states.timer.*;
 
-class TestTimerLabels extends TestGUIAbstract {
+class TimerLabelsTest extends AbstractGUITest {
 
 	void assertTimerLabels(AbstractTimer state) {
 		c.currentState = state;

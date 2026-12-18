@@ -6,12 +6,9 @@ import states.Context;
 public class IdleTimer extends AbstractTimer {
 
     // use Singleton design pattern
+    private static final IdleTimer INSTANCE = new IdleTimer();
     private IdleTimer() {} // make constructor invisible to clients
-    private static IdleTimer instance = null;
-    public static IdleTimer Instance() {
-        if (instance == null) instance = new IdleTimer();
-        return instance;
-    }
+    public static IdleTimer Instance() { return INSTANCE; }
 
     @Override
     public ClockState up(Context c) {

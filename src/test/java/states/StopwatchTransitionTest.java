@@ -9,7 +9,7 @@ import states.timer.*;
 /* Tests for each transition and action of the Stopwatch composite state,
  * executed through the events of the Context.
  */
-class StopwatchTransitionTests {
+class StopwatchTransitionTest {
 
 	private Context c;
 
@@ -132,6 +132,21 @@ class StopwatchTransitionTests {
 	}
 
 	// ---------- the Stopwatch composite state ----------
+
+	@Test
+	void testInitialSubstates() {
+		// the Instance() of a composite state is its initial substate
+		assertSame(ResetStopwatch.Instance(), AbstractStopwatch.Instance());
+		assertSame(RunningStopwatch.Instance(), ActiveStopwatch.Instance());
+	}
+
+	@Test
+	void testAllStopwatchStatesAreSingletons() {
+		// Singleton design pattern: each state has exactly one instance, shared by all contexts
+		assertSame(ResetStopwatch.Instance(), ResetStopwatch.Instance());
+		assertSame(RunningStopwatch.Instance(), RunningStopwatch.Instance());
+		assertSame(LaptimeStopwatch.Instance(), LaptimeStopwatch.Instance());
+	}
 
 	@Test
 	void testHistoryRemembersActiveStopwatchSubstate() {

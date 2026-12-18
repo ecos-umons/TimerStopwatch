@@ -2,7 +2,7 @@ package states;
 
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
-import static states.TestHelpers.*;
+import static states.ContextHelpers.*;
 
 import states.stopwatch.*;
 import states.timer.*;

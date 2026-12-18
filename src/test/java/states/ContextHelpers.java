@@ -7,9 +7,9 @@ import states.timer.*;
 /* Sequences of events that are used by several test classes
  * to bring a context into a specific configuration.
  */
-public final class TestHelpers {
+public final class ContextHelpers {
 
-	private TestHelpers() {} // only static methods
+	private ContextHelpers() {} // only static methods
 
 	// starting from IdleTimer with memTimer = 0, set memTimer to the given value
 	// through the SetTimer state, and return to IdleTimer

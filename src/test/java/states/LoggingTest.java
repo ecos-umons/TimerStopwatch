@@ -1,8 +1,6 @@
 package states;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.logging.Handler;
 import java.util.logging.Level;
 import java.util.logging.LogRecord;
 import java.util.logging.Logger;
@@ -14,16 +12,6 @@ import states.stopwatch.*;
 import states.timer.*;
 
 class LoggingTest {
-
-	/* Handler that simply stores all log records it receives,
-	 * so that the tests can inspect what has been logged.
-	 */
-	private static class RecordingHandler extends Handler {
-		final List<LogRecord> records = new ArrayList<>();
-		@Override public void publish(LogRecord logRecord) { records.add(logRecord); }
-		@Override public void flush() {}
-		@Override public void close() {}
-	}
 
 	// keep a strong reference to the logger, so that its configuration is not garbage collected
 	private final Logger logger = Logger.getLogger(ClockState.class.getName());
@@ -42,10 +30,6 @@ class LoggingTest {
 		logger.removeHandler(handler);
 	}
 
-	private List<String> loggedMessages() {
-		return handler.records.stream().map(LogRecord::getMessage).toList();
-	}
-
 	@Test
 	void testTransitionLogsExitAndEntry() {
 		// IdleTimer --right--> SetTimer
@@ -54,7 +38,7 @@ class LoggingTest {
 		// the exit action of the source state is logged before the entry action of the target state
 		assertEquals(List.of("exiting " + IdleTimer.class.getName(),
 		                     "entering " + SetTimer.class.getName()),
-		             loggedMessages());
+		             handler.messages());
 		for (LogRecord logRecord : handler.records) {
 			assertEquals(Level.INFO, logRecord.getLevel());
 			assertEquals(ClockState.class.getName(), logRecord.getLoggerName());
@@ -69,7 +53,7 @@ class LoggingTest {
 		assertSame(LaptimeStopwatch.Instance(), context.currentState);
 		assertEquals(List.of("exiting " + RunningStopwatch.class.getName(),
 		                     "entering " + LaptimeStopwatch.class.getName()),
-		             loggedMessages());
+		             handler.messages());
 	}
 
 	@Test

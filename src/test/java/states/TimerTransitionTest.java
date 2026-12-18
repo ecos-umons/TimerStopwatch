@@ -2,7 +2,7 @@ package states;
 
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
-import static states.TestHelpers.*;
+import static states.ContextHelpers.*;
 
 import states.stopwatch.*;
 import states.timer.*;
@@ -10,7 +10,7 @@ import states.timer.*;
 /* Tests for each transition and action of the Timer composite state,
  * executed through the events of the Context.
  */
-class TimerTransitionTests {
+class TimerTransitionTest {
 
 	private Context c;
 
@@ -56,6 +56,20 @@ class TimerTransitionTests {
 	}
 
 	// ---------- IdleTimer ----------
+
+	@Test
+	void testIdleTimerRightGoesToSetTimer() {
+		c.right();
+		assertSame(SetTimer.Instance(), c.currentState);
+	}
+
+	@Test
+	void testIdleTimerUpWithoutMemTimerHasNoEffect() {
+		// the timer can only start running if memTimer > 0
+		c.up();
+		assertSame(IdleTimer.Instance(), c.currentState);
+		assertEquals(0, c.getTimer());
+	}
 
 	@Test
 	void testIdleTimerTickHasNoEffect() {
@@ -149,6 +163,23 @@ class TimerTransitionTests {
 	}
 
 	// ---------- the Timer composite state ----------
+
+	@Test
+	void testInitialSubstates() {
+		// the Instance() of a composite state is its initial substate
+		assertSame(IdleTimer.Instance(), AbstractTimer.Instance());
+		assertSame(RunningTimer.Instance(), ActiveTimer.Instance());
+	}
+
+	@Test
+	void testAllTimerStatesAreSingletons() {
+		// Singleton design pattern: each state has exactly one instance, shared by all contexts
+		assertSame(IdleTimer.Instance(), IdleTimer.Instance());
+		assertSame(SetTimer.Instance(), SetTimer.Instance());
+		assertSame(RunningTimer.Instance(), RunningTimer.Instance());
+		assertSame(PausedTimer.Instance(), PausedTimer.Instance());
+		assertSame(RingingTimer.Instance(), RingingTimer.Instance());
+	}
 
 	@Test
 	void testHistoryRemembersActiveTimerSubstate() {

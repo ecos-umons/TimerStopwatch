@@ -6,12 +6,9 @@ import states.Context;
 public class SetTimer extends AbstractTimer {
 
     // use Singleton design pattern
+    private static final SetTimer INSTANCE = new SetTimer();
     private SetTimer() {} // make constructor invisible to clients
-    private static SetTimer instance = null;
-    public static SetTimer Instance() {
-        if (instance == null) instance = new SetTimer();
-        return instance;
-    }
+    public static SetTimer Instance() { return INSTANCE; }
 
     @Override
     public ClockState left(Context c) {

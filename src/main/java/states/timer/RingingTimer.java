@@ -5,12 +5,9 @@ import states.Context;
 public class RingingTimer extends ActiveTimer {
 
     // use Singleton design pattern
+    private static final RingingTimer INSTANCE = new RingingTimer();
     private RingingTimer() {} // make constructor invisible to clients
-    private static RingingTimer instance = null;
-    public static RingingTimer Instance() {
-        if (instance == null) instance = new RingingTimer();
-        return instance;
-    }
+    public static RingingTimer Instance() { return INSTANCE; }
 
     @Override
     protected void entry(Context c) {
