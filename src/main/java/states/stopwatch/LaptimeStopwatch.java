@@ -23,6 +23,7 @@ public class LaptimeStopwatch extends ActiveStopwatch {
          
     @Override
     protected void entry() {
+        super.entry();
         lapTime = totalTime;
         timeout = 5; // is used to return to RunningStopwatch state after a timeout of 5 seconds    	
     }
