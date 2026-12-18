@@ -1,4 +1,6 @@
 [![Release](https://img.shields.io/github/v/release/sgl-umons/TimerStopwatch?label=Latest%20Release)](https://github.com/sgl-umons/TimerStopwatch/releases/latest)
+[![Java](https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsgl-umons%2FTimerStopwatch%2Fmain%2Fpom.xml&query=%2F%2F*%5Blocal-name()%3D'java.version'%5D&label=Java&logo=openjdk&color=blue)](pom.xml)
+[![JUnit](https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsgl-umons%2FTimerStopwatch%2Fmain%2Fpom.xml&query=%2F%2F*%5Blocal-name()%3D'junit.version'%5D&label=JUnit&logo=junit5&color=green)](pom.xml)
 ![Maven Build](https://github.com/sgl-umons/TimerStopwatch/actions/workflows/maven.yml/badge.svg)
 ![CodeQL](https://github.com/sgl-umons/TimerStopwatch/actions/workflows/codeql.yml/badge.svg)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/sgl-umons/TimerStopwatch/badge)](https://securityscorecards.dev/viewer/?uri=github.com/sgl-umons/TimerStopwatch)
@@ -21,7 +23,7 @@ for a tutorial on YouTube that explains (a slightly older version of) this examp
 
 ### Prerequisites
 
-*  You will need to have a running version of Java 25 on your machine in order to be able to compile and execute this code.
+*  You will need to have a running version of Java (see the badge above for the required version) on your machine in order to be able to compile and execute this code.
 *  You will also need to have a running version of Maven, since this project is accompanied by a pom.xml file so that it can be installed, compiled, tested and run using Maven.
 
 ### Installation and testing instructions
@@ -36,7 +38,7 @@ The code can be compiled, tested and executed with maven:
 ## Built With
 
 *  [Maven](https://maven.apache.org/) - an open source build automation and dependency management tool
-*  [JUnit5](https://junit.org/junit5/) - a unit testing framework for Java
+*  [JUnit 6](https://junit.org/) - a unit testing framework for Java
 
 ## License
 
