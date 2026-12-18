@@ -1,0 +1,26 @@
+Type h for help, q to quit
+[timer] IdleTimer | memTimer = 0 | l: change mode  u: run  r: set
+Commands: l = left, u = up, r = right, t [n] = advance the clock by n ticks (default 1), s or empty line = status, h = help, q = quit
+[timer] SetTimer | memTimer = 0 | l: reset  u: inc 5  r: done
+[timer] SetTimer | memTimer = 2 | l: reset  u: inc 5  r: done
+[timer] IdleTimer | memTimer = 2 | l: change mode  u: run  r: set
+[timer] IdleTimer | memTimer = 2 | l: change mode  u: run  r: set
+[timer] RunningTimer | timer = 2 | l: change mode  u: pause  r: stop
+[timer] RunningTimer | timer = 1 | l: change mode  u: pause  r: stop
+[timer] PausedTimer | timer = 1 | l: change mode  u: run  r: reset
+[timer] PausedTimer | timer = 1 | l: change mode  u: run  r: reset
+[stopwatch] ResetStopwatch | totalTime = 0 | l: change mode  u: run
+[stopwatch] ResetStopwatch | totalTime = 0 | l: change mode  u: run
+[stopwatch] ResetStopwatch | totalTime = 0 | l: change mode  u: run
+[stopwatch] RunningStopwatch | totalTime = 0 | l: change mode  u: split  r: reset
+[stopwatch] RunningStopwatch | totalTime = 1 | l: change mode  u: split  r: reset
+[stopwatch] LaptimeStopwatch | lapTime = 1 | l: change mode  u: unsplit
+[stopwatch] LaptimeStopwatch | lapTime = 1 | l: change mode  u: unsplit
+[timer] PausedTimer | timer = 1 | l: change mode  u: run  r: reset
+[timer] PausedTimer | timer = 1 | l: change mode  u: run  r: reset
+[timer] RunningTimer | timer = 1 | l: change mode  u: pause  r: stop
+[timer] RingingTimer | Time's up ! | l: change mode  r: reset<BELL>
+[timer] IdleTimer | memTimer = 2 | l: change mode  u: run  r: set
+[timer] IdleTimer | memTimer = 2 | l: change mode  u: run  r: set
+Unknown command: jump (type h for help)
+Invalid number of ticks: x (should be a positive number)

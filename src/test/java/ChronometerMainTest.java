@@ -8,6 +8,17 @@ import states.stopwatch.RunningStopwatch;
 import states.timer.AbstractTimer;
 
 import javax.swing.SwingUtilities;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.logging.Handler;
+import java.util.logging.Level;
+import java.util.logging.LogRecord;
+import java.util.logging.Logger;
 import javax.swing.Timer;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
@@ -84,5 +95,71 @@ class ChronometerMainTest {
         assertTrue(threeUpdates.await(5, TimeUnit.SECONDS), "GUI should be updated periodically");
         assertTrue(allOnEdt.get(), "all GUI updates should happen on the Event Dispatch Thread");
         assertTrue(AbstractStopwatch.getTotalTime() >= 1, "the state machine should have been ticked");
+    }
+
+    @Test
+    void consoleArgumentStartsConsoleUI() {
+        InputStream originalIn = System.in;
+        PrintStream originalOut = System.out;
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try {
+            System.setIn(new ByteArrayInputStream("r\nq\n".getBytes(StandardCharsets.UTF_8)));
+            System.setOut(new PrintStream(bytes, true, StandardCharsets.UTF_8));
+            ChronometerMain.main(new String[] {"--console"});
+        } finally {
+            System.setIn(originalIn);
+            System.setOut(originalOut);
+        }
+        String output = bytes.toString(StandardCharsets.UTF_8);
+        // the console shows the initial state, and the new state after the command r
+        assertTrue(output.contains("IdleTimer"), output);
+        assertTrue(output.contains("SetTimer"), output);
+    }
+
+    @Test
+    void consoleModeDisablesStateLogging() {
+        // record all messages logged by the states, while running a script in console mode
+        Logger stateLogger = Logger.getLogger("states.ClockState");
+        List<LogRecord> records = new ArrayList<>();
+        Handler handler = new Handler() {
+            @Override public void publish(LogRecord logRecord) { records.add(logRecord); }
+            @Override public void flush() {}
+            @Override public void close() {}
+        };
+        InputStream originalIn = System.in;
+        PrintStream originalOut = System.out;
+        stateLogger.addHandler(handler);
+        try {
+            System.setIn(new ByteArrayInputStream("r\nr\nq\n".getBytes(StandardCharsets.UTF_8)));
+            System.setOut(new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8));
+            ChronometerMain.main(new String[] {"--console"});
+            assertTrue(records.isEmpty(), "no state transitions should be logged in console mode");
+        } finally {
+            System.setIn(originalIn);
+            System.setOut(originalOut);
+            stateLogger.removeHandler(handler);
+            Logger.getLogger("states").setLevel(null); // restore the default logging for the other tests
+        }
+    }
+
+    @Test
+    void unknownArgumentPrintsUsage() {
+        InputStream originalIn = System.in;
+        PrintStream originalOut = System.out;
+        PrintStream originalErr = System.err;
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        ByteArrayOutputStream err = new ByteArrayOutputStream();
+        try {
+            System.setIn(new ByteArrayInputStream("r\nq\n".getBytes(StandardCharsets.UTF_8)));
+            System.setOut(new PrintStream(out, true, StandardCharsets.UTF_8));
+            System.setErr(new PrintStream(err, true, StandardCharsets.UTF_8));
+            ChronometerMain.main(new String[] {"--unknown"});
+        } finally {
+            System.setIn(originalIn);
+            System.setOut(originalOut);
+            System.setErr(originalErr);
+        }
+        assertTrue(err.toString(StandardCharsets.UTF_8).startsWith("Usage:"), err.toString(StandardCharsets.UTF_8));
+        assertEquals("", out.toString(StandardCharsets.UTF_8)); // neither the console nor the GUI is started
     }
 }

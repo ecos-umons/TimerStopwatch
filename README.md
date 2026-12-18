@@ -34,7 +34,8 @@ The code can be compiled, tested and executed with maven:
 - `mvn test` to compile and test
 - `mvn package` to compile, test and create a jar file
 - `mvn install` to additionally execute the code
-- `mvn exec:java` to execute the code
+- `mvn exec:java` to execute the code with its graphical user interface (same as `mvn exec:java -Dexec.args=--gui`)
+- `mvn exec:java -Dexec.args=--console` to execute the code with its text-based console interface in the terminal (type `h` for help)
 
 ## Built With
 
