@@ -21,7 +21,7 @@ for a tutorial on YouTube that explains (a slightly older version of) this examp
 
 ### Prerequisites
 
-*  You will need to have a running version of Java 21 on your machine in order to be able to compile and execute this code.
+*  You will need to have a running version of Java 25 on your machine in order to be able to compile and execute this code.
 *  You will also need to have a running version of Maven, since this project is accompanied by a pom.xml file so that it can be installed, compiled, tested and run using Maven.
 
 ### Installation and testing instructions
