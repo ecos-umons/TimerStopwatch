@@ -57,6 +57,24 @@ class RingingTimerTest {
 	}
 
 	@Test
+	void testContextIsRinging() {
+		assertFalse(c.isRinging());
+		goToRingingTimer();
+		assertTrue(c.isRinging());
+		c.right(); // RingingTimer --right--> IdleTimer
+		assertFalse(c.isRinging());
+	}
+
+	@Test
+	void testRemainsRingingOnTick() {
+		goToRingingTimer();
+		c.tick();
+		c.tick();
+		assertSame(RingingTimer.Instance(), c.currentState);
+		assertTrue(AbstractTimer.getRing());
+	}
+
+	@Test
 	void testRingResetOnExitThroughReset() {
 		goToRingingTimer();
 		c.right(); // RingingTimer --right--> IdleTimer

@@ -21,6 +21,7 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.GridLayout;
 import java.awt.RenderingHints;
+import java.awt.Toolkit;
 import java.io.Serial;
 import java.util.List;
 
@@ -93,6 +94,11 @@ public class SwingGUI extends HeadlessGUI {
         myFrame.setLocationRelativeTo(null); // centre on screen
         myFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         myFrame.setVisible(true);
+    }
+
+    @Override
+    protected void beep() {
+        Toolkit.getDefaultToolkit().beep();
     }
 
     private void styleButton(JButton b) {

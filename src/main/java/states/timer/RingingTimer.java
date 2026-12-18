@@ -1,7 +1,5 @@
 package states.timer;
 
-import states.ClockState;
-
 public class RingingTimer extends ActiveTimer {
  	
 	// use Singleton design pattern
@@ -24,14 +22,7 @@ public class RingingTimer extends ActiveTimer {
         ring = false;
     }
 
-    @Override
-    public ClockState doIt() {
-    	java.awt.Toolkit.getDefaultToolkit().beep();
-    	return this;
-    }
-    
     public String getDisplayString() {
-    	// display decreasing values starting from memTimer counting down to 0
         return "Time's up !";
     }
     

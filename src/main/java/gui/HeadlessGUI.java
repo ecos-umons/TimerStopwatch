@@ -51,6 +51,13 @@ public class HeadlessGUI {
         b1.setText(c.getLeftText());
         b2.setText(c.getUpText());
         b3.setText(c.getRightText());
+        // while the timer is ringing, beep once on every update:
+        if (c.isRinging()) beep();
+    }
+
+    protected void beep() {
+        // a headless GUI does not make any sound;
+        // subclasses that produce a real sound should override this method
     }
        
 }
