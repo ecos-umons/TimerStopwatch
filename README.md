@@ -9,44 +9,42 @@
 # TimerStopwatch
 Java implementation of a statechart with Timer and Stopwatch functionality.
 This repository contains a simple example used for teaching purposes by Tom Mens at the University of Mons.
-The example is an event-based application for a timer and stopwatch. It can be controlled through 3 buttons/events.
-The example comes with UML class diagrams (created with [PlantUML](https://plantuml.com/), see the `.puml` files in `models/class-diagram`) and executable statechart models (made with Itemis Create, in `models/statechart`).
+The example is an event-based application for a timer and stopwatch. It can be controlled through 3 buttons that trigger events.
+The example is documented with UML class diagrams and a statechart model.
 
-The aim of the example is to illustrate how to model composite statecharts, 
-how to implement them in Java in object-oriented style using the State Design Pattern,
-and how to test them with JUnit unit tests.
+The aim of the example is to illustrate how to model a hierarchical statechart with history states, 
+how to implement this model in Java in object-oriented style using the State Design Pattern,
+and how to test it with JUnit unit tests.
 
 
 ### Video Tutorial
 See https://www.youtube.com/watch?v=5uYOPUj5J3Q
-for a tutorial on YouTube that explains (a slightly older version of) this example Java source code.
+for a tutorial on YouTube that explains an older variant of this example.
 
 ### Prerequisites
 
-*  You will need to have a running version of Java (see the badge above for the required version) on your machine in order to be able to compile and execute this code.
-*  You will also need to have a running version of Maven, since this project is accompanied by a pom.xml file so that it can be installed, compiled, tested and run using Maven.
+* You need a running version of Java (see the badge above for the required version) in order to compile, test and execute the code.
+* You also need Maven, since this project is accompanied by a pom.xml file to install (i.e., compile, test, package and run) the application. 
 
-### Installation and testing instructions
+### Installation instructions
 
 The code can be compiled, tested and executed with maven:
 
-- `mvn clean` to remove all generated files (the `target` directory), so that the next build starts from scratch
-- `mvn compile` to only compile the code
-- `mvn test` to compile and test
-- `mvn package` to compile, test and create a jar file
+- `mvn clean` removes all generated files (the `target` directory) to be able to produce a clean build
+- `mvn compile` compiles the source code
+- `mvn test` compiles and runs the unit tests
+- `mvn package` compiles, tests and creates a jar file
 
 ### Execution instructions
 
-- `mvn compile exec:java` to compile and execute the code with its GUI (same as `mvn compile exec:java -Dexec.args=--gui`)
-- `mvn compile exec:java -Dexec.args=--console` to compile and execute the code with a console interface in the terminal (type `h` for help)
+- `mvn exec:java` executes the compiled code with its GUI (same as `mvn exec:java -Dexec.args=--gui`)
+- `mvn exec:java -Dexec.args=--console` executes the compiled code with a console interface in the terminal (type `h` for help)
 
 The console interface reads one command per line, so it can also run a scenario of commands stored in a file.
 For example, to run the example scenario used by the tests:
-
 ```
 mvn -q compile exec:java -Dexec.args=--console < src/test/resources/console/session-input.txt
 ```
-
 The expected output of this scenario is in `src/test/resources/console/session-expected.txt`, where `<BELL>` denotes the bell that rings when the timer reaches 0.
 
 ## Built With
