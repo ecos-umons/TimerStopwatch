@@ -15,7 +15,7 @@ jobs:
   build:
     name: compiling and security scanning
     runs-on: ubuntu-latest  
-    timeout-minutes: 360
+    timeout-minutes: 30
     permissions:
       actions: read
       contents: read
@@ -29,6 +29,8 @@ jobs:
 
     - name: Checkout repository
       uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      with:
+        persist-credentials: false
       
     - name: Set up with Java
       uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5.2.0
@@ -43,7 +45,7 @@ jobs:
         languages: 'java-kotlin'
         
     - name: Compile Java source code with Maven
-      run: mvn -B compile --file pom.xml
+      run: mvn -B -ntp compile --file pom.xml
       # unit tests are not run since they are not required for the CodeQL security analysis
 
     - name: Perform CodeQL Analysis

@@ -18,14 +18,14 @@ jobs:
   build:
 
     strategy:
+      # let the builds on the other operating systems finish when one of them fails
+      fail-fast: false
       matrix:
-        os: [macos-latest, windows-latest, ubuntu-latest]
+        # macOS runners are often unavailable, so macOS is only used for pushes to main, not for pull requests
+        os: ${{ github.event_name == 'pull_request' && fromJSON('["windows-latest", "ubuntu-latest"]') || fromJSON('["macos-latest", "windows-latest", "ubuntu-latest"]') }}
 
     runs-on: ${{ matrix.os }}
-    
-    permissions:
-      #write permission needed for updating dependency graph
-      contents: write
+    timeout-minutes: 15
 
     steps:
     - name: Harden Runner
@@ -35,6 +35,8 @@ jobs:
 
     - name: Checkout
       uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      with:
+        persist-credentials: false
       
     - name: Set up Java
       uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5.2.0
@@ -44,5 +46,5 @@ jobs:
         cache: maven
         
     - name: Build with Maven (includes running all tests)
-      run: mvn -B package --file pom.xml
+      run: mvn -B -ntp package --file pom.xml
             

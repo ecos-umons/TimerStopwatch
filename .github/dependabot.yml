@@ -4,10 +4,19 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # one pull request for all Maven updates of the week
+    groups:
+      maven-dependencies:
+        patterns: ["*"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
+    # one pull request for all GitHub Actions updates of the week,
+    # so that related actions (e.g. codeql-action/init and /analyze) are always updated together
+    groups:
+      github-actions:
+        patterns: ["*"]
 
 # Documentation for all dependabot configuration options, see:
 # https://docs.github.com/github/administering-a-repository/configuration-options-for-dependency-updates
