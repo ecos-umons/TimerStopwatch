@@ -1,5 +1,7 @@
 package states;
 
+// DELIBERATE PMD VIOLATION to test the code scanning dashboard -- do not merge
+import java.util.Map;
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 import static states.ContextHelpers.*;

@@ -10,6 +10,9 @@ import states.timer.AbstractTimer;
  */
 public class Context implements EventListener {
 
+    // DELIBERATE PMD VIOLATION to test the code scanning dashboard -- do not merge
+    public int debugCounter;
+
     private ClockState currentState;
 
     // the variables of the Timer composite state
