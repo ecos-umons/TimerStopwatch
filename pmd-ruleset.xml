@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="TimerStopwatch PMD rules"
+    xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.github.io/ruleset_2_0_0.xsd">
+
+    <description>
+        PMD rules used to check the quality of the Java code of this project.
+        They start from PMD's "quickstart" rule set, a selection of generally useful rules
+        recommended by the PMD developers. Rules can be excluded or configured below.
+        See https://docs.pmd-code.org/latest/pmd_rules_java.html for all available rules.
+    </description>
+
+    <rule ref="rulesets/java/quickstart.xml"/>
+
+</ruleset>

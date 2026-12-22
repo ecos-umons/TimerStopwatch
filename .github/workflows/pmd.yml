@@ -1,0 +1,43 @@
+# This workflow checks the quality of the Java code with PMD (https://pmd.github.io/),
+# using the rules in pmd-ruleset.xml. The same check can be run locally with: mvn compile pmd:check
+
+name: PMD code quality
+
+permissions:
+  # set default workflow permissions to read-only for security reasons
+  contents: read
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+
+  pmd:
+    name: PMD code quality check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+    - name: Harden Runner
+      uses: step-security/harden-runner@9af89fc71515a100421586dfdb3dc9c984fbf411 # v2.19.4
+      with:
+        egress-policy: audit
+
+    - name: Checkout
+      uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      with:
+        persist-credentials: false
+
+    - name: Set up Java
+      uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5.2.0
+      with:
+        java-version: '25'
+        distribution: 'temurin'
+        cache: maven
+
+    - name: Check code quality with PMD
+      # the code is compiled first, so that PMD can use type information for its analysis
+      run: mvn -B -ntp compile pmd:check --file pom.xml

@@ -3,6 +3,7 @@
 [![JUnit](https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsgl-umons%2FTimerStopwatch%2Fmain%2Fpom.xml&query=%2F%2F*%5Blocal-name()%3D'junit.version'%5D&label=JUnit&logo=junit5&color=green)](pom.xml)
 ![Maven Build](https://github.com/sgl-umons/TimerStopwatch/actions/workflows/maven.yml/badge.svg)
 ![CodeQL](https://github.com/sgl-umons/TimerStopwatch/actions/workflows/codeql.yml/badge.svg)
+![PMD](https://github.com/sgl-umons/TimerStopwatch/actions/workflows/pmd.yml/badge.svg)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/sgl-umons/TimerStopwatch/badge)](https://securityscorecards.dev/viewer/?uri=github.com/sgl-umons/TimerStopwatch)
 [![SWH](https://archive.softwareheritage.org/badge/origin/https://github.com/sgl-umons/TimerStopwatch/)](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/sgl-umons/TimerStopwatch)
 
@@ -34,6 +35,7 @@ The code can be compiled, tested and executed with maven:
 - `mvn compile` compiles the source code
 - `mvn test` compiles and runs the unit tests
 - `mvn package` compiles, tests and creates a jar file
+- `mvn compile pmd:check` checks the quality of the code with [PMD](https://pmd.github.io/), using the rules in `pmd-ruleset.xml`
 
 ### Execution instructions
 
