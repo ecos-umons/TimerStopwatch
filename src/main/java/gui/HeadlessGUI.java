@@ -16,8 +16,14 @@ import javax.swing.JLabel;
  */
 public class HeadlessGUI {
 
-    public JButton b1, b2, b3;
-    public JLabel myText1, myText2, myText3;
+    // the three buttons, which trigger the events left, up and right
+    private JButton leftButton;
+    private JButton upButton;
+    private JButton rightButton;
+    // the three labels, which show the display text, the mode and the current state
+    private JLabel displayLabel;
+    private JLabel modeLabel;
+    private JLabel stateLabel;
 
     protected EventListener observer;
 
@@ -28,32 +34,42 @@ public class HeadlessGUI {
     
     protected void initGUI() {
         //Notice that we initialise three buttons and three labels but we never display them.
-        b1 = new JButton();
-        b2 = new JButton();
-        b3 = new JButton();
-        myText1 = new JLabel();
-        myText2 = new JLabel();
-        myText3 = new JLabel();
+        leftButton = new JButton();
+        upButton = new JButton();
+        rightButton = new JButton();
+        displayLabel = new JLabel();
+        modeLabel = new JLabel();
+        stateLabel = new JLabel();
     }
 
     protected void addEventListener() {
     	// compact way of adding action listeners (since Java8, using lambda expressions)
-    	b1.addActionListener(e -> observer.left());
-        b2.addActionListener(e -> observer.up());
-        b3.addActionListener(e -> observer.right());
+    	leftButton.addActionListener(e -> observer.left());
+        upButton.addActionListener(e -> observer.up());
+        rightButton.addActionListener(e -> observer.right());
    }
     
     public void updateUI(Context c) {
-        myText1.setText(c.getDisplayText());
-        myText2.setText(c.getModeText());
-        myText3.setText(c.getStateText());
+        displayLabel.setText(c.getDisplayText());
+        modeLabel.setText(c.getModeText());
+        stateLabel.setText(c.getStateText());
         // update the button labels:
-        b1.setText(c.getLeftText());
-        b2.setText(c.getUpText());
-        b3.setText(c.getRightText());
+        leftButton.setText(c.getLeftText());
+        upButton.setText(c.getUpText());
+        rightButton.setText(c.getRightText());
         // while the timer is ringing, beep once on every update:
-        if (c.isRinging()) beep();
+        if (c.isRinging()) {
+            beep();
+        }
     }
+
+    // the buttons and labels, used by subclasses and by the tests
+    public JButton getLeftButton() { return leftButton; }
+    public JButton getUpButton() { return upButton; }
+    public JButton getRightButton() { return rightButton; }
+    public JLabel getDisplayLabel() { return displayLabel; }
+    public JLabel getModeLabel() { return modeLabel; }
+    public JLabel getStateLabel() { return stateLabel; }
 
     protected void beep() {
         // a headless GUI does not make any sound;

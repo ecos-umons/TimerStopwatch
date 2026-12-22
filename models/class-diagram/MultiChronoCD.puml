@@ -9,6 +9,7 @@
 package states {
 
   abstract class ClockState {
+    +{static} UNUSED : String = "(unused)"
     +{abstract} left(Context)
     +getLeftText()
     +up(Context)
@@ -31,6 +32,7 @@ package states {
     -lapTime : int
     -lapTimeout : int
     +Context()
+    +getCurrentState()
     +left()
     +up()
     +right()
@@ -67,16 +69,22 @@ package states {
 
 package gui {
   class HeadlessGUI {
-    +b1 : JButton
-    +b2 : JButton
-    +b3 : JButton
-    +myText1 : JLabel
-    +myText2 : JLabel
-    +myText3 : JLabel
+    -leftButton : JButton
+    -upButton : JButton
+    -rightButton : JButton
+    -displayLabel : JLabel
+    -modeLabel : JLabel
+    -stateLabel : JLabel
     +HeadlessGUI(EventListener)
     #initGUI()
     #addEventListener()
     +updateUI(Context)
+    +getLeftButton()
+    +getUpButton()
+    +getRightButton()
+    +getDisplayLabel()
+    +getModeLabel()
+    +getStateLabel()
     #beep()
   }
   class SwingGUI {
@@ -95,15 +103,17 @@ package gui {
   }
 }
 
-class ChronometerMain {
-  ~{static} TICK_PERIOD_MS : int = 100
-  ~{static} USAGE : String
-  ~ChronometerMain(Context, HeadlessGUI)
-  ~step()
-  ~start(int)
-  +{static} main(String[])
-  -{static} startGUI()
-  -{static} startConsole()
+package main {
+  class ChronometerMain {
+    ~{static} TICK_PERIOD_MS : int = 100
+    ~{static} USAGE : String
+    ~ChronometerMain(Context, HeadlessGUI)
+    ~step()
+    ~start(int)
+    +{static} main(String[])
+    -{static} startGUI()
+    -{static} startConsole()
+  }
 }
 
 ' ---------- generalisations (subclasses are drawn above their superclass) ----------
@@ -117,7 +127,7 @@ SwingGUI -down-|> HeadlessGUI
 ' ---------- singletons: each concrete state has exactly one instance ----------
 
 ' ---------- associations ----------
-Context x-left-> "+currentState\n1" ClockState
+Context x-left-> "-currentState\n1" ClockState
 Context x--> "-timerHistory\n1" AbstractTimer
 Context x--> "-stopwatchHistory\n1" AbstractStopwatch
 

@@ -13,8 +13,8 @@ public class RecordingHandler extends Handler {
 	public final List<LogRecord> records = new ArrayList<>();
 
 	@Override public void publish(LogRecord logRecord) { records.add(logRecord); }
-	@Override public void flush() {}
-	@Override public void close() {}
+	@Override public void flush() { /* nothing to flush: records are kept in memory */ }
+	@Override public void close() { /* nothing to close */ }
 
 	// the messages of all records, in the order in which they were logged
 	public List<String> messages() {

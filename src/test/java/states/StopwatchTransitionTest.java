@@ -4,7 +4,6 @@ import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 import states.stopwatch.*;
-import states.timer.*;
 
 /* Tests for each transition and action of the Stopwatch composite state,
  * executed through the events of the Context.
@@ -17,7 +16,7 @@ class StopwatchTransitionTest {
 	void setup() {
 		c = new Context();
 		c.left(); // go to stopwatch mode
-		assertSame(ResetStopwatch.Instance(), c.currentState);
+		assertSame(ResetStopwatch.getInstance(), c.getCurrentState());
 	}
 
 	// ---------- ResetStopwatch ----------
@@ -25,20 +24,29 @@ class StopwatchTransitionTest {
 	@Test
 	void testResetStopwatchTickHasNoEffect() {
 		c.tick();
-		assertSame(ResetStopwatch.Instance(), c.currentState);
+		assertSame(ResetStopwatch.getInstance(), c.getCurrentState());
 		assertEquals(0, c.getTotalTime());
 	}
 
 	@Test
 	void testResetStopwatchUpStartsRunning() {
 		c.up();
-		assertSame(RunningStopwatch.Instance(), c.currentState);
+		assertSame(RunningStopwatch.getInstance(), c.getCurrentState());
+	}
+
+	@Test
+	void testUnusedButtonsHaveUnusedLabel() {
+		// buttons without effect show the label ClockState.UNUSED, which ConsoleUI uses to hide them
+		assertEquals(ClockState.UNUSED, c.getRightText()); // ResetStopwatch
+		c.up();
+		c.up(); // LaptimeStopwatch
+		assertEquals(ClockState.UNUSED, c.getRightText());
 	}
 
 	@Test
 	void testResetStopwatchRightHasNoEffect() {
 		c.right();
-		assertSame(ResetStopwatch.Instance(), c.currentState);
+		assertSame(ResetStopwatch.getInstance(), c.getCurrentState());
 	}
 
 	// ---------- RunningStopwatch ----------
@@ -60,7 +68,7 @@ class StopwatchTransitionTest {
 		c.up(); // back to RunningStopwatch
 		c.tick();
 		c.right();
-		assertSame(ResetStopwatch.Instance(), c.currentState);
+		assertSame(ResetStopwatch.getInstance(), c.getCurrentState());
 		assertEquals(0, c.getTotalTime());
 		assertEquals(0, c.getLapTime());
 	}
@@ -71,7 +79,7 @@ class StopwatchTransitionTest {
 		c.tick();
 		c.tick();
 		c.up();
-		assertSame(LaptimeStopwatch.Instance(), c.currentState);
+		assertSame(LaptimeStopwatch.getInstance(), c.getCurrentState());
 		assertEquals(2, c.getLapTime());
 	}
 
@@ -84,7 +92,7 @@ class StopwatchTransitionTest {
 		c.up(); // lapTime = 1
 		c.tick();
 		c.tick();
-		assertSame(LaptimeStopwatch.Instance(), c.currentState);
+		assertSame(LaptimeStopwatch.getInstance(), c.getCurrentState());
 		assertEquals(3, c.getTotalTime());
 		assertEquals(1, c.getLapTime()); // the lap time remains displayed
 		assertEquals("lapTime = 1", c.getDisplayText());
@@ -95,17 +103,19 @@ class StopwatchTransitionTest {
 		c.up();
 		c.up();
 		c.up();
-		assertSame(RunningStopwatch.Instance(), c.currentState);
+		assertSame(RunningStopwatch.getInstance(), c.getCurrentState());
 	}
 
 	@Test
 	void testLaptimeStopwatchReturnsToRunningAfter5Ticks() {
 		c.up();
 		c.up(); // LaptimeStopwatch
-		for (int i = 0; i < 4; i++) c.tick();
-		assertSame(LaptimeStopwatch.Instance(), c.currentState);
+		for (int i = 0; i < 4; i++) {
+			c.tick();
+		}
+		assertSame(LaptimeStopwatch.getInstance(), c.getCurrentState());
 		c.tick();
-		assertSame(RunningStopwatch.Instance(), c.currentState);
+		assertSame(RunningStopwatch.getInstance(), c.getCurrentState());
 		assertEquals(5, c.getTotalTime());
 	}
 
@@ -117,10 +127,12 @@ class StopwatchTransitionTest {
 		c.tick();
 		c.up(); // back to RunningStopwatch before the timeout
 		c.up(); // LaptimeStopwatch again: the timeout starts again from 5
-		for (int i = 0; i < 4; i++) c.tick();
-		assertSame(LaptimeStopwatch.Instance(), c.currentState);
+		for (int i = 0; i < 4; i++) {
+			c.tick();
+		}
+		assertSame(LaptimeStopwatch.getInstance(), c.getCurrentState());
 		c.tick();
-		assertSame(RunningStopwatch.Instance(), c.currentState);
+		assertSame(RunningStopwatch.getInstance(), c.getCurrentState());
 	}
 
 	@Test
@@ -134,7 +146,7 @@ class StopwatchTransitionTest {
 		c.tick(); // totalTime = 3, while lapTime = 2 remains displayed
 		c.left(); // go to timer mode
 		c.left(); // back to stopwatch mode, through the history state
-		assertSame(LaptimeStopwatch.Instance(), c.currentState);
+		assertSame(LaptimeStopwatch.getInstance(), c.getCurrentState());
 		assertEquals(2, c.getLapTime());
 		assertEquals(3, c.getTotalTime());
 	}
@@ -144,24 +156,24 @@ class StopwatchTransitionTest {
 		c.up();
 		c.up();
 		c.right();
-		assertSame(LaptimeStopwatch.Instance(), c.currentState);
+		assertSame(LaptimeStopwatch.getInstance(), c.getCurrentState());
 	}
 
 	// ---------- the Stopwatch composite state ----------
 
 	@Test
 	void testInitialSubstates() {
-		// the Instance() of a composite state is its initial substate
-		assertSame(ResetStopwatch.Instance(), AbstractStopwatch.Instance());
-		assertSame(RunningStopwatch.Instance(), ActiveStopwatch.Instance());
+		// the getInstance() of a composite state is its initial substate
+		assertSame(ResetStopwatch.getInstance(), AbstractStopwatch.getInstance());
+		assertSame(RunningStopwatch.getInstance(), ActiveStopwatch.getInstance());
 	}
 
 	@Test
 	void testAllStopwatchStatesAreSingletons() {
 		// Singleton design pattern: each state has exactly one instance, shared by all contexts
-		assertSame(ResetStopwatch.Instance(), ResetStopwatch.Instance());
-		assertSame(RunningStopwatch.Instance(), RunningStopwatch.Instance());
-		assertSame(LaptimeStopwatch.Instance(), LaptimeStopwatch.Instance());
+		assertSame(ResetStopwatch.getInstance(), ResetStopwatch.getInstance());
+		assertSame(RunningStopwatch.getInstance(), RunningStopwatch.getInstance());
+		assertSame(LaptimeStopwatch.getInstance(), LaptimeStopwatch.getInstance());
 	}
 
 	@Test
@@ -170,17 +182,17 @@ class StopwatchTransitionTest {
 		c.tick();
 		c.tick(); // RunningStopwatch with totalTime = 2
 		c.left(); // go to timer mode
-		assertEquals(Mode.timer, c.currentState.getMode());
+		assertEquals(Mode.timer, c.getCurrentState().getMode());
 		c.tick(); // ticks in timer mode do not affect the stopwatch
 		c.left(); // back to stopwatch mode, through the history state
-		assertSame(RunningStopwatch.Instance(), c.currentState);
+		assertSame(RunningStopwatch.getInstance(), c.getCurrentState());
 		assertEquals(2, c.getTotalTime());
 	}
 
 	@Test
 	void testAllStopwatchStatesHaveStopwatchMode() {
-		for (AbstractStopwatch state : new AbstractStopwatch[] {ResetStopwatch.Instance(),
-				RunningStopwatch.Instance(), LaptimeStopwatch.Instance()}) {
+		for (AbstractStopwatch state : new AbstractStopwatch[] {ResetStopwatch.getInstance(),
+				RunningStopwatch.getInstance(), LaptimeStopwatch.getInstance()}) {
 			assertEquals(Mode.stopwatch, state.getMode(), state.getClass().getSimpleName());
 		}
 	}

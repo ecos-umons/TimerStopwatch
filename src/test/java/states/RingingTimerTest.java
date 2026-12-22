@@ -26,7 +26,7 @@ class RingingTimerTest {
 		setMemTimer(c, 2);
 		c.up();    // IdleTimer --up--> RunningTimer, with timer = 2
 		c.tick();  // timer = 1
-		assertSame(RunningTimer.Instance(), c.currentState);
+		assertSame(RunningTimer.getInstance(), c.getCurrentState());
 		assertFalse(c.isRinging());
 	}
 
@@ -41,7 +41,7 @@ class RingingTimerTest {
 		goToRingingTimer(c);
 		c.tick();
 		c.tick();
-		assertSame(RingingTimer.Instance(), c.currentState);
+		assertSame(RingingTimer.getInstance(), c.getCurrentState());
 		assertTrue(c.isRinging());
 	}
 
@@ -49,7 +49,7 @@ class RingingTimerTest {
 	void testRingResetOnExitThroughReset() {
 		goToRingingTimer(c);
 		c.right(); // RingingTimer --right--> IdleTimer
-		assertSame(IdleTimer.Instance(), c.currentState);
+		assertSame(IdleTimer.getInstance(), c.getCurrentState());
 		assertFalse(c.isRinging());
 	}
 
@@ -57,7 +57,7 @@ class RingingTimerTest {
 	void testRingResetOnExitToStopwatch() {
 		goToRingingTimer(c);
 		c.left(); // RingingTimer --left--> stopwatch mode
-		assertSame(ResetStopwatch.Instance(), c.currentState);
+		assertSame(ResetStopwatch.getInstance(), c.getCurrentState());
 		assertFalse(c.isRinging());
 	}
 
@@ -66,7 +66,7 @@ class RingingTimerTest {
 		goToRingingTimer(c);
 		c.left(); // RingingTimer --left--> stopwatch mode
 		c.left(); // back to timer mode, through the history state
-		assertSame(RingingTimer.Instance(), c.currentState);
+		assertSame(RingingTimer.getInstance(), c.getCurrentState());
 		assertTrue(c.isRinging());
 	}
 }

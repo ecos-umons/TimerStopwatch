@@ -48,7 +48,9 @@ class ConsoleUITest {
 
 	// handle each of the given commands, and check that none of them quits
 	private void handleAll(String... commands) {
-		for (String command : commands) assertTrue(ui.handle(command), "command " + command);
+		for (String command : commands) {
+			assertTrue(ui.handle(command), "command " + command);
+		}
 	}
 
 	// ---------- the format of the status line ----------
@@ -84,7 +86,7 @@ class ConsoleUITest {
 	@Test
 	void testButtonCommands() {
 		handleAll("r"); // IdleTimer --right--> SetTimer
-		assertSame(SetTimer.Instance(), c.currentState);
+		assertSame(SetTimer.getInstance(), c.getCurrentState());
 		handleAll("u"); // memTimer + 5
 		assertEquals(5, c.getMemTimer());
 		handleAll("l"); // reset memTimer
@@ -103,7 +105,7 @@ class ConsoleUITest {
 	@Test
 	void testFullCommandNamesIgnoringCaseAndSpaces() {
 		handleAll("  RIGHT ");
-		assertSame(SetTimer.Instance(), c.currentState);
+		assertSame(SetTimer.getInstance(), c.getCurrentState());
 		handleAll("Up");
 		assertEquals(5, c.getMemTimer());
 		handleAll("left");
@@ -116,7 +118,7 @@ class ConsoleUITest {
 	void testUnusedButtonHasNoEffect() {
 		c.left(); // go to stopwatch mode: the right button is unused in ResetStopwatch
 		handleAll("r");
-		assertSame(ResetStopwatch.Instance(), c.currentState);
+		assertSame(ResetStopwatch.getInstance(), c.getCurrentState());
 	}
 
 	@Test
@@ -148,7 +150,7 @@ class ConsoleUITest {
 	@Test
 	void testUnknownCommand() {
 		handleAll("jump");
-		assertSame(IdleTimer.Instance(), c.currentState);
+		assertSame(IdleTimer.getInstance(), c.getCurrentState());
 		assertTrue(lastLine().startsWith("Unknown"));
 	}
 
@@ -156,7 +158,7 @@ class ConsoleUITest {
 	void testStatusCommandAndEmptyLine() {
 		handleAll("s", "");
 		assertEquals(List.of(ui.statusLine(), ui.statusLine()), output());
-		assertSame(IdleTimer.Instance(), c.currentState);
+		assertSame(IdleTimer.getInstance(), c.getCurrentState());
 	}
 
 	@Test
@@ -176,14 +178,14 @@ class ConsoleUITest {
 	@Test
 	void testRunStopsAtQuit() {
 		ui.run(new BufferedReader(new StringReader("r\nq\nr\n")));
-		assertSame(SetTimer.Instance(), c.currentState); // the command after q is ignored
+		assertSame(SetTimer.getInstance(), c.getCurrentState()); // the command after q is ignored
 		assertEquals(3, output().size()); // help hint, initial status, and status after r
 	}
 
 	@Test
 	void testRunStopsAtEndOfInput() {
 		ui.run(new BufferedReader(new StringReader("r\nt 2")));
-		assertSame(SetTimer.Instance(), c.currentState);
+		assertSame(SetTimer.getInstance(), c.getCurrentState());
 		assertEquals(2, c.getMemTimer());
 	}
 

@@ -5,7 +5,7 @@ package states {
   package stopwatch {
     class RunningStopwatch {
       -RunningStopwatch()
-      +{static} Instance()
+      +{static} getInstance()
       +up(Context)
       +getUpText()
       +right(Context)
@@ -16,7 +16,7 @@ package states {
     class LaptimeStopwatch {
       ~{static} LAP_TIMEOUT : int = 5
       -LaptimeStopwatch()
-      +{static} Instance()
+      +{static} getInstance()
       +up(Context)
       +getUpText()
       #entry(Context)
@@ -25,17 +25,17 @@ package states {
     }
     class ResetStopwatch {
       -ResetStopwatch()
-      +{static} Instance()
+      +{static} getInstance()
       +up(Context)
       +getUpText()
       #entry(Context)
       +getDisplayString(Context)
     }
     abstract class ActiveStopwatch {
-      +{static} Instance()
+      +{static} getInstance()
     }
     abstract class AbstractStopwatch {
-      +{static} Instance()
+      +{static} getInstance()
       +left(Context)
       +getMode()
     }

@@ -56,12 +56,12 @@
         <artifactId>exec-maven-plugin</artifactId>
         <version>3.8.0</version>
         <configuration>
-          <mainClass>ChronometerMain</mainClass>
+          <mainClass>main.ChronometerMain</mainClass>
         </configuration>
       </plugin>
 
       <plugin>
-        <!-- static code quality analysis with PMD: run locally with "mvn compile pmd:check" -->
+        <!-- static code quality analysis with PMD: run locally with "mvn test-compile pmd:check" -->
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-pmd-plugin</artifactId>
         <version>${maven.pmd.version}</version>
@@ -72,8 +72,10 @@
           <targetJdk>${java.version}</targetJdk>
           <printFailingErrors>true</printFailingErrors>
           <linkXRef>false</linkXRef>
-          <!-- for now, violations are only reported, without making the build fail -->
-          <failOnViolation>false</failOnViolation>
+          <!-- check the quality of the test code as well -->
+          <includeTests>true</includeTests>
+          <!-- any violation of the rules makes the build fail -->
+          <failOnViolation>true</failOnViolation>
         </configuration>
         <executions>
           <execution>

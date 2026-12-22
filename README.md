@@ -35,7 +35,7 @@ The code can be compiled, tested and executed with maven:
 - `mvn compile` compiles the source code
 - `mvn test` compiles and runs the unit tests
 - `mvn package` compiles, tests and creates a jar file
-- `mvn compile pmd:check` checks the quality of the code with [PMD](https://pmd.github.io/), using the rules in `pmd-ruleset.xml`
+- `mvn test-compile pmd:check` checks the quality of the main and test code with [PMD](https://pmd.github.io/), using the rules in `pmd-ruleset.xml`
 
 ### Execution instructions
 

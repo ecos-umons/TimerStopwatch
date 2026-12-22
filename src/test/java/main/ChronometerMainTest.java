@@ -1,3 +1,5 @@
+package main;
+
 import gui.HeadlessGUI;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -5,7 +7,6 @@ import org.junit.jupiter.api.Test;
 import states.ClockState;
 import states.Context;
 import states.RecordingHandler;
-import states.stopwatch.RunningStopwatch;
 
 import javax.swing.SwingUtilities;
 import java.io.ByteArrayInputStream;
@@ -38,19 +39,22 @@ class ChronometerMainTest {
 
     @AfterEach
     void stopTimer() throws Exception {
-        if (timer != null) SwingUtilities.invokeAndWait(timer::stop);
+        if (timer != null) {
+            SwingUtilities.invokeAndWait(timer::stop);
+        }
     }
 
     @Test
     void stepUpdatesGuiBeforeTicking() {
         HeadlessGUI g = new HeadlessGUI(c);
-        c.currentState = RunningStopwatch.Instance();
+        c.left(); // go to stopwatch mode
+        c.up(); // RunningStopwatch
         ChronometerMain main = new ChronometerMain(c, g);
 
         main.step();
 
         // the GUI shows the value before the tick, as in the original loop
-        assertEquals("totalTime = 0", g.myText1.getText());
+        assertEquals("totalTime = 0", g.getDisplayLabel().getText());
         // and the state machine has been ticked once
         assertEquals("totalTime = 1", c.getDisplayText());
     }
@@ -60,12 +64,12 @@ class ChronometerMainTest {
         HeadlessGUI g = new HeadlessGUI(c);
         ChronometerMain main = new ChronometerMain(c, g);
 
-        SwingUtilities.invokeAndWait(() -> timer = main.start(60_000));
+        SwingUtilities.invokeAndWait(() -> { timer = main.start(60_000); });
 
         assertTrue(timer.isRunning());
-        assertEquals("memTimer = 0", g.myText1.getText());
-        assertEquals("timer", g.myText2.getText());
-        assertEquals("IdleTimer", g.myText3.getText());
+        assertEquals("memTimer = 0", g.getDisplayLabel().getText());
+        assertEquals("timer", g.getModeLabel().getText());
+        assertEquals("IdleTimer", g.getStateLabel().getText());
     }
 
     @Test
@@ -75,15 +79,18 @@ class ChronometerMainTest {
         HeadlessGUI g = new HeadlessGUI(c) {
             @Override
             public void updateUI(Context ctx) {
-                if (!SwingUtilities.isEventDispatchThread()) allOnEdt.set(false);
+                if (!SwingUtilities.isEventDispatchThread()) {
+                    allOnEdt.set(false);
+                }
                 super.updateUI(ctx);
                 threeUpdates.countDown();
             }
         };
-        c.currentState = RunningStopwatch.Instance();
+        c.left(); // go to stopwatch mode
+        c.up(); // RunningStopwatch
         ChronometerMain main = new ChronometerMain(c, g);
 
-        SwingUtilities.invokeAndWait(() -> timer = main.start(10));
+        SwingUtilities.invokeAndWait(() -> { timer = main.start(10); });
 
         assertTrue(threeUpdates.await(5, TimeUnit.SECONDS), "GUI should be updated periodically");
         assertTrue(allOnEdt.get(), "all GUI updates should happen on the Event Dispatch Thread");
@@ -93,7 +100,10 @@ class ChronometerMainTest {
     // the text printed on System.out and System.err while running ChronometerMain.main
     private record Output(String out, String err) {}
 
-    // run ChronometerMain.main with the given arguments, reading the given input from System.in
+    // run ChronometerMain.main with the given arguments, reading the given input from System.in.
+    // PMD's CloseResource rule is suppressed here: the original System.in, System.out and System.err
+    // are only kept to be restored afterwards, and must not be closed.
+    @SuppressWarnings("PMD.CloseResource")
     private static Output runMain(String input, String... args) {
         InputStream originalIn = System.in;
         PrintStream originalOut = System.out;

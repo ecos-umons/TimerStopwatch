@@ -3,24 +3,24 @@ package states.stopwatch;
 import states.ClockState;
 import states.Context;
 
-public class RunningStopwatch extends ActiveStopwatch {
+public final class RunningStopwatch extends ActiveStopwatch {
 
     // use Singleton design pattern
     private static final RunningStopwatch INSTANCE = new RunningStopwatch();
     private RunningStopwatch() {} // make constructor invisible to clients
-    public static RunningStopwatch Instance() { return INSTANCE; }
+    public static RunningStopwatch getInstance() { return INSTANCE; }
 
     @Override
     public ClockState up(Context c) {
         c.setLapTime(c.getTotalTime()); // the action of the transition records the lap time
-        return transition(c, LaptimeStopwatch.Instance());
+        return transition(c, LaptimeStopwatch.getInstance());
     }
     @Override
     public String getUpText() { return "split"; }
 
     @Override
     public ClockState right(Context c) {
-        return transition(c, ResetStopwatch.Instance());
+        return transition(c, ResetStopwatch.getInstance());
     }
     @Override
     public String getRightText() { return "reset"; }

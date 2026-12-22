@@ -6,9 +6,9 @@ import states.*;
 // Subclasses of Timer correspond to the states contained in the composite
 public abstract class AbstractTimer extends ClockState {
 
-    // This is a composite state, so its Instance() is its initial substate IdleTimer
-    public static AbstractTimer Instance() {
-        return IdleTimer.Instance();
+    // This is a composite state, so its getInstance() is its initial substate IdleTimer
+    public static AbstractTimer getInstance() {
+        return IdleTimer.getInstance();
     }
 
     @Override
@@ -21,6 +21,7 @@ public abstract class AbstractTimer extends ClockState {
         return transition(c, c.getStopwatchHistory());
     }
 
+    @Override
     public Mode getMode() {
         return Mode.timer;
     }

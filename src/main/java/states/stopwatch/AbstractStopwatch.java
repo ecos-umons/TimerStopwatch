@@ -6,9 +6,9 @@ import states.*;
 // Subclasses of Stopwatch correspond to the states contained in the composite
 public abstract class AbstractStopwatch extends ClockState {
 
-    // This is a composite state, so its Instance() is its initial substate ResetStopwatch
-    public static AbstractStopwatch Instance() {
-        return ResetStopwatch.Instance();
+    // This is a composite state, so its getInstance() is its initial substate ResetStopwatch
+    public static AbstractStopwatch getInstance() {
+        return ResetStopwatch.getInstance();
     }
 
     @Override
@@ -21,6 +21,7 @@ public abstract class AbstractStopwatch extends ClockState {
         return transition(c, c.getTimerHistory());
     }
 
+    @Override
     public Mode getMode() {
         return Mode.stopwatch;
     }

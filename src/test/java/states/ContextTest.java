@@ -15,14 +15,14 @@ class ContextTest {
 
 	// check that the given context is in its initial configuration
 	private static void assertInitial(Context c) {
-		assertSame(IdleTimer.Instance(), c.currentState);
+		assertSame(IdleTimer.getInstance(), c.getCurrentState());
 		assertEquals(0, c.getMemTimer());
 		assertEquals(0, c.getTimer());
 		assertFalse(c.isRinging());
 		assertEquals(0, c.getTotalTime());
 		assertEquals(0, c.getLapTime());
-		assertSame(IdleTimer.Instance(), c.getTimerHistory());
-		assertSame(ResetStopwatch.Instance(), c.getStopwatchHistory());
+		assertSame(IdleTimer.getInstance(), c.getTimerHistory());
+		assertSame(ResetStopwatch.getInstance(), c.getStopwatchHistory());
 	}
 
 	@Test
@@ -79,9 +79,9 @@ class ContextTest {
 		c1.up(); // RunningStopwatch in c1
 		c1.left(); // back to timer mode: c1 remembers RunningStopwatch
 		c2.left(); // c2 has never been in stopwatch mode, so it starts in ResetStopwatch
-		assertSame(ResetStopwatch.Instance(), c2.currentState);
+		assertSame(ResetStopwatch.getInstance(), c2.getCurrentState());
 		c1.left();
-		assertSame(RunningStopwatch.Instance(), c1.currentState);
+		assertSame(RunningStopwatch.getInstance(), c1.getCurrentState());
 	}
 
 	@Test
@@ -93,11 +93,13 @@ class ContextTest {
 			c.up();
 			c.up(); // LaptimeStopwatch
 		}
-		for (int i = 0; i < 4; i++) c1.tick();
+		for (int i = 0; i < 4; i++) {
+			c1.tick();
+		}
 		c2.tick();
 		c1.tick(); // c1 reaches its timeout of 5 ticks, c2 has only ticked twice
-		assertSame(RunningStopwatch.Instance(), c1.currentState);
-		assertSame(LaptimeStopwatch.Instance(), c2.currentState);
+		assertSame(RunningStopwatch.getInstance(), c1.getCurrentState());
+		assertSame(LaptimeStopwatch.getInstance(), c2.getCurrentState());
 	}
 
 }

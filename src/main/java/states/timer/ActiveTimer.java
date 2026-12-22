@@ -5,9 +5,9 @@ import states.Context;
 
 public abstract class ActiveTimer extends AbstractTimer {
 
-    // This is a composite state, so its Instance() is its initial substate RunningTimer
-    public static ActiveTimer Instance() {
-        return RunningTimer.Instance();
+    // This is a composite state, so its getInstance() is its initial substate RunningTimer
+    public static ActiveTimer getInstance() {
+        return RunningTimer.getInstance();
     }
 
     // the composite state has one outgoing transition
@@ -15,7 +15,7 @@ public abstract class ActiveTimer extends AbstractTimer {
     @Override
     public ClockState right(Context c) {
         c.setTimer(c.getMemTimer()); // the action of the transition resets the timer
-        return transition(c, IdleTimer.Instance());
+        return transition(c, IdleTimer.getInstance());
     }
     @Override
     public String getRightText() { return "reset"; }

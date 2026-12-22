@@ -13,4 +13,22 @@
 
     <rule ref="rulesets/java/quickstart.xml"/>
 
+    <!-- PMD has no rule for public fields, so this project defines its own rule with an XPath query -->
+    <rule name="AvoidPublicMutableFields" language="java"
+          message="Avoid public fields that can be modified from outside the class: make the field private and provide methods to access it"
+          class="net.sourceforge.pmd.lang.rule.xpath.XPathRule">
+        <description>
+            Public fields that are not final break encapsulation: any other class can change them.
+            Constants (public static final) are allowed.
+        </description>
+        <priority>3</priority>
+        <properties>
+            <property name="xpath">
+                <value><![CDATA[
+//FieldDeclaration[pmd-java:modifiers() = 'public'][not(pmd-java:modifiers() = 'final')]
+]]></value>
+            </property>
+        </properties>
+    </rule>
+
 </ruleset>

@@ -2,12 +2,12 @@ package states.timer;
 
 import states.Context;
 
-public class RingingTimer extends ActiveTimer {
+public final class RingingTimer extends ActiveTimer {
 
     // use Singleton design pattern
     private static final RingingTimer INSTANCE = new RingingTimer();
     private RingingTimer() {} // make constructor invisible to clients
-    public static RingingTimer Instance() { return INSTANCE; }
+    public static RingingTimer getInstance() { return INSTANCE; }
 
     @Override
     protected void entry(Context c) {

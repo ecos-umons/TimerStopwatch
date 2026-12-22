@@ -34,7 +34,7 @@ class LoggingTest {
 	void testTransitionLogsExitAndEntry() {
 		// IdleTimer --right--> SetTimer
 		context.right();
-		assertSame(SetTimer.Instance(), context.currentState);
+		assertSame(SetTimer.getInstance(), context.getCurrentState());
 		// the exit action of the source state is logged before the entry action of the target state
 		assertEquals(List.of("exiting " + IdleTimer.class.getName(),
 		                     "entering " + SetTimer.class.getName()),
@@ -48,9 +48,11 @@ class LoggingTest {
 	@Test
 	void testOverriddenEntryStillLogs() {
 		// LaptimeStopwatch overrides entry(), but should still log that it is being entered
-		context.currentState = RunningStopwatch.Instance();
+		context.left(); // go to stopwatch mode
+		context.up(); // RunningStopwatch
+		handler.records.clear(); // only record what happens from now on
 		context.up(); // RunningStopwatch --up--> LaptimeStopwatch
-		assertSame(LaptimeStopwatch.Instance(), context.currentState);
+		assertSame(LaptimeStopwatch.getInstance(), context.getCurrentState());
 		assertEquals(List.of("exiting " + RunningStopwatch.class.getName(),
 		                     "entering " + LaptimeStopwatch.class.getName()),
 		             handler.messages());
@@ -60,7 +62,7 @@ class LoggingTest {
 	void testNoTransitionLogsNothing() {
 		// IdleTimer --up--> IdleTimer, since memTimer = 0 (no transition takes place)
 		context.up();
-		assertSame(IdleTimer.Instance(), context.currentState);
+		assertSame(IdleTimer.getInstance(), context.getCurrentState());
 		assertTrue(handler.records.isEmpty());
 	}
 
@@ -70,7 +72,7 @@ class LoggingTest {
 		try {
 			logger.setLevel(Level.WARNING); // INFO messages are no longer logged
 			context.right();
-			assertSame(SetTimer.Instance(), context.currentState);
+			assertSame(SetTimer.getInstance(), context.getCurrentState());
 			assertTrue(handler.records.isEmpty());
 		} finally {
 			logger.setLevel(originalLevel);

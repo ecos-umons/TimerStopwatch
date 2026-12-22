@@ -5,7 +5,7 @@ package states {
   package timer {
     class RunningTimer {
       -RunningTimer()
-      +{static} Instance()
+      +{static} getInstance()
       +up(Context)
       +getUpText()
       +getRightText()
@@ -14,21 +14,21 @@ package states {
     }
     class RingingTimer {
       -RingingTimer()
-      +{static} Instance()
+      +{static} getInstance()
       #entry(Context)
       #exit(Context)
       +getDisplayString(Context)
     }
     class PausedTimer {
       -PausedTimer()
-      +{static} Instance()
+      +{static} getInstance()
       +up(Context)
       +getUpText()
       +getDisplayString(Context)
     }
     class IdleTimer {
       -IdleTimer()
-      +{static} Instance()
+      +{static} getInstance()
       +up(Context)
       +getUpText()
       +right(Context)
@@ -37,7 +37,7 @@ package states {
     }
     class SetTimer {
       -SetTimer()
-      +{static} Instance()
+      +{static} getInstance()
       +left(Context)
       +getLeftText()
       +up(Context)
@@ -48,12 +48,12 @@ package states {
       +getDisplayString(Context)
     }
     abstract class ActiveTimer {
-      +{static} Instance()
+      +{static} getInstance()
       +right(Context)
       +getRightText()
     }
     abstract class AbstractTimer {
-      +{static} Instance()
+      +{static} getInstance()
       +left(Context)
       +getMode()
     }

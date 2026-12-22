@@ -4,16 +4,16 @@ import states.ClockState;
 import states.Context;
 
 // display decreasing values starting from memTimer counting down to 0
-public class RunningTimer extends ActiveTimer {
+public final class RunningTimer extends ActiveTimer {
 
     // use Singleton design pattern
     private static final RunningTimer INSTANCE = new RunningTimer();
     private RunningTimer() {} // make constructor invisible to clients
-    public static RunningTimer Instance() { return INSTANCE; }
+    public static RunningTimer getInstance() { return INSTANCE; }
 
     @Override
     public ClockState up(Context c) {
-        return transition(c, PausedTimer.Instance());
+        return transition(c, PausedTimer.getInstance());
     }
     @Override
     public String getUpText() { return "pause"; }
@@ -26,7 +26,7 @@ public class RunningTimer extends ActiveTimer {
     @Override
     protected ClockState doIt(Context c) {
         c.setTimer(c.getTimer() - 1); // decrement timer after every tick
-        if (c.getTimer() <= 0) { return transition(c, RingingTimer.Instance()); }
+        if (c.getTimer() <= 0) { return transition(c, RingingTimer.getInstance()); }
         else { return this; }
     }
 

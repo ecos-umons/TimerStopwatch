@@ -5,7 +5,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import static states.ContextHelpers.*;
 
 import states.Context;
-import states.timer.*;
 
 /* The beep while the timer is ringing is produced by the user interface,
  * and not by the states of the state machine.
@@ -62,7 +61,7 @@ class RingingBeepTest {
 		HeadlessGUI silent = new HeadlessGUI(c);
 		goToRingingTimer(c);
 		assertDoesNotThrow(() -> silent.updateUI(c));
-		assertEquals("Time's up !", silent.myText1.getText());
+		assertEquals("Time's up !", silent.getDisplayLabel().getText());
 	}
 
 }

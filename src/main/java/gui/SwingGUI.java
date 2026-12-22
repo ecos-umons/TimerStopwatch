@@ -31,8 +31,8 @@ import java.util.List;
  * <p>
  * Only the visual aspects (layout, fonts, shapes) are defined here.
  * The interaction with the state machine is entirely inherited from HeadlessGUI:
- * the same three buttons (b1, b2, b3) trigger left(), up() and right() on the
- * EventListener, and the same three labels (myText1, myText2, myText3) show the
+ * the same three buttons (left, up and right button) trigger left(), up() and right() on the
+ * EventListener, and the same three labels (display, mode and state label) show the
  * display text, the mode and the current state.
  */
 public class SwingGUI extends HeadlessGUI {
@@ -45,32 +45,32 @@ public class SwingGUI extends HeadlessGUI {
 
     @Override
     protected void initGUI() {
-        super.initGUI(); // creates b1, b2, b3, myText1, myText2, myText3
+        super.initGUI(); // creates the three buttons and the three labels
 
         var myFrame = new JFrame("Chronometer");
         var root = new JPanel(new BorderLayout(0, 16));
         root.setBackground(BACKGROUND);
         root.setBorder(BorderFactory.createEmptyBorder(18, 18, 18, 18));
 
-        // header: mode (myText2) on the left, current state (myText3) on the right
-        myText2.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 14));
-        myText2.setForeground(ACCENT);
-        myText3.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
-        myText3.setForeground(ACCENT);
+        // header: mode label on the left, state label on the right
+        getModeLabel().setFont(new Font(Font.SANS_SERIF, Font.BOLD, 14));
+        getModeLabel().setForeground(ACCENT);
+        getStateLabel().setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
+        getStateLabel().setForeground(ACCENT);
         var header = new JPanel(new BorderLayout());
         header.setOpaque(false);
-        header.add(myText2, BorderLayout.WEST);
-        header.add(myText3, BorderLayout.EAST);
+        header.add(getModeLabel(), BorderLayout.WEST);
+        header.add(getStateLabel(), BorderLayout.EAST);
 
-        // screen: the main display (myText1) in a large font on a rounded panel
-        myText1.setHorizontalAlignment(SwingConstants.CENTER);
-        myText1.setFont(new Font(Font.MONOSPACED, Font.BOLD, 34));
-        myText1.setForeground(ACCENT);
+        // screen: the main display (display label) in a large font on a rounded panel
+        getDisplayLabel().setHorizontalAlignment(SwingConstants.CENTER);
+        getDisplayLabel().setFont(new Font(Font.MONOSPACED, Font.BOLD, 34));
+        getDisplayLabel().setForeground(ACCENT);
         var screen = new RoundedPanel();
         screen.setLayout(new BorderLayout());
         screen.setBorder(BorderFactory.createEmptyBorder(28, 24, 28, 24));
         screen.setPreferredSize(new Dimension(460, 120));
-        screen.add(myText1, BorderLayout.CENTER);
+        screen.add(getDisplayLabel(), BorderLayout.CENTER);
 
         var centre = new JPanel(new BorderLayout(0, 10));
         centre.setOpaque(false);
@@ -80,7 +80,7 @@ public class SwingGUI extends HeadlessGUI {
         // the three buttons, next to each other
         var buttons = new JPanel(new GridLayout(1, 3, 12, 0));
         buttons.setOpaque(false);
-        for (JButton b : List.of(b1, b2, b3)) {
+        for (JButton b : List.of(getLeftButton(), getUpButton(), getRightButton())) {
             styleButton(b);
             buttons.add(b);
         }
@@ -135,19 +135,25 @@ public class SwingGUI extends HeadlessGUI {
     }
 
     /** Flat rounded button look, slightly darker when hovered or pressed. */
-    private static class RoundedButtonUI extends BasicButtonUI {
+    private static final class RoundedButtonUI extends BasicButtonUI {
         @Override
         public void paint(Graphics g, JComponent c) {
-            if (!(c instanceof AbstractButton b)) return; // only buttons are painted
+            if (!(c instanceof AbstractButton b)) {
+                return; // only buttons are painted
+            }
             var g2 = (Graphics2D) g.create();
             g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
             g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
 
             Color fill = ACCENT;
-            if (b.getModel().isPressed()) fill = ACCENT.darker().darker();
-            else if (b.getModel().isRollover()) fill = ACCENT.darker();
+            if (b.getModel().isPressed()) {
+                fill = ACCENT.darker().darker();
+            } else if (b.getModel().isRollover()) {
+                fill = ACCENT.darker();
+            }
 
-            int w = c.getWidth(), h = c.getHeight();
+            int w = c.getWidth();
+            int h = c.getHeight();
             g2.setColor(fill);
             g2.fillRoundRect(0, 0, w - 1, h - 1, 18, 18);
 

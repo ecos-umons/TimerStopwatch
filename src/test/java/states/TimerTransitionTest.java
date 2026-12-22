@@ -4,7 +4,6 @@ import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 import static states.ContextHelpers.*;
 
-import states.stopwatch.*;
 import states.timer.*;
 
 /* Tests for each transition and action of the Timer composite state,
@@ -26,7 +25,7 @@ class TimerTransitionTest {
 		c.right();
 		c.tick();
 		c.tick();
-		assertSame(SetTimer.Instance(), c.currentState);
+		assertSame(SetTimer.getInstance(), c.getCurrentState());
 		assertEquals(2, c.getMemTimer());
 	}
 
@@ -35,7 +34,7 @@ class TimerTransitionTest {
 		c.right();
 		c.up();
 		c.up();
-		assertSame(SetTimer.Instance(), c.currentState);
+		assertSame(SetTimer.getInstance(), c.getCurrentState());
 		assertEquals(10, c.getMemTimer());
 	}
 
@@ -45,7 +44,7 @@ class TimerTransitionTest {
 		c.right();
 		c.up();
 		c.left();
-		assertSame(SetTimer.Instance(), c.currentState);
+		assertSame(SetTimer.getInstance(), c.getCurrentState());
 		assertEquals(0, c.getMemTimer());
 	}
 
@@ -60,14 +59,14 @@ class TimerTransitionTest {
 	@Test
 	void testIdleTimerRightGoesToSetTimer() {
 		c.right();
-		assertSame(SetTimer.Instance(), c.currentState);
+		assertSame(SetTimer.getInstance(), c.getCurrentState());
 	}
 
 	@Test
 	void testIdleTimerUpWithoutMemTimerHasNoEffect() {
 		// the timer can only start running if memTimer > 0
 		c.up();
-		assertSame(IdleTimer.Instance(), c.currentState);
+		assertSame(IdleTimer.getInstance(), c.getCurrentState());
 		assertEquals(0, c.getTimer());
 	}
 
@@ -75,7 +74,7 @@ class TimerTransitionTest {
 	void testIdleTimerTickHasNoEffect() {
 		setMemTimer(c, 2);
 		c.tick();
-		assertSame(IdleTimer.Instance(), c.currentState);
+		assertSame(IdleTimer.getInstance(), c.getCurrentState());
 		assertEquals(2, c.getMemTimer());
 		assertEquals(0, c.getTimer());
 	}
@@ -84,7 +83,7 @@ class TimerTransitionTest {
 	void testIdleTimerUpStartsRunningTimerWithMemTimer() {
 		setMemTimer(c, 3);
 		c.up();
-		assertSame(RunningTimer.Instance(), c.currentState);
+		assertSame(RunningTimer.getInstance(), c.getCurrentState());
 		assertEquals(3, c.getTimer());
 		assertEquals(3, c.getMemTimer());
 	}
@@ -96,7 +95,7 @@ class TimerTransitionTest {
 		setMemTimer(c, 3);
 		c.up();
 		c.tick();
-		assertSame(RunningTimer.Instance(), c.currentState);
+		assertSame(RunningTimer.getInstance(), c.getCurrentState());
 		assertEquals(2, c.getTimer());
 		assertEquals(3, c.getMemTimer()); // memTimer remains unchanged
 	}
@@ -106,9 +105,9 @@ class TimerTransitionTest {
 		setMemTimer(c, 2);
 		c.up();
 		c.tick();
-		assertSame(RunningTimer.Instance(), c.currentState);
+		assertSame(RunningTimer.getInstance(), c.getCurrentState());
 		c.tick();
-		assertSame(RingingTimer.Instance(), c.currentState);
+		assertSame(RingingTimer.getInstance(), c.getCurrentState());
 		assertEquals(0, c.getTimer());
 	}
 
@@ -117,7 +116,7 @@ class TimerTransitionTest {
 		setMemTimer(c, 3);
 		c.up();
 		c.up();
-		assertSame(PausedTimer.Instance(), c.currentState);
+		assertSame(PausedTimer.getInstance(), c.getCurrentState());
 	}
 
 	@Test
@@ -126,7 +125,7 @@ class TimerTransitionTest {
 		c.up();
 		c.tick();
 		c.right();
-		assertSame(IdleTimer.Instance(), c.currentState);
+		assertSame(IdleTimer.getInstance(), c.getCurrentState());
 		assertEquals(3, c.getMemTimer()); // memTimer is remembered
 	}
 
@@ -137,13 +136,13 @@ class TimerTransitionTest {
 		c.up();
 		c.tick(); // RunningTimer with timer = 2
 		c.right();
-		assertSame(IdleTimer.Instance(), c.currentState);
+		assertSame(IdleTimer.getInstance(), c.getCurrentState());
 		assertEquals(3, c.getTimer());
 		c.up();
 		c.tick();
 		c.tick();
 		c.tick(); // timer = 0, so the timer is ringing
-		assertSame(RingingTimer.Instance(), c.currentState);
+		assertSame(RingingTimer.getInstance(), c.getCurrentState());
 		c.right();
 		assertEquals(3, c.getTimer());
 	}
@@ -158,7 +157,7 @@ class TimerTransitionTest {
 		c.up(); // pause with timer = 2
 		c.tick();
 		c.tick();
-		assertSame(PausedTimer.Instance(), c.currentState);
+		assertSame(PausedTimer.getInstance(), c.getCurrentState());
 		assertEquals(2, c.getTimer());
 	}
 
@@ -168,7 +167,7 @@ class TimerTransitionTest {
 		c.up();
 		c.up();
 		c.up();
-		assertSame(RunningTimer.Instance(), c.currentState);
+		assertSame(RunningTimer.getInstance(), c.getCurrentState());
 	}
 
 	@Test
@@ -177,26 +176,26 @@ class TimerTransitionTest {
 		c.up();
 		c.up();
 		c.right();
-		assertSame(IdleTimer.Instance(), c.currentState);
+		assertSame(IdleTimer.getInstance(), c.getCurrentState());
 	}
 
 	// ---------- the Timer composite state ----------
 
 	@Test
 	void testInitialSubstates() {
-		// the Instance() of a composite state is its initial substate
-		assertSame(IdleTimer.Instance(), AbstractTimer.Instance());
-		assertSame(RunningTimer.Instance(), ActiveTimer.Instance());
+		// the getInstance() of a composite state is its initial substate
+		assertSame(IdleTimer.getInstance(), AbstractTimer.getInstance());
+		assertSame(RunningTimer.getInstance(), ActiveTimer.getInstance());
 	}
 
 	@Test
 	void testAllTimerStatesAreSingletons() {
 		// Singleton design pattern: each state has exactly one instance, shared by all contexts
-		assertSame(IdleTimer.Instance(), IdleTimer.Instance());
-		assertSame(SetTimer.Instance(), SetTimer.Instance());
-		assertSame(RunningTimer.Instance(), RunningTimer.Instance());
-		assertSame(PausedTimer.Instance(), PausedTimer.Instance());
-		assertSame(RingingTimer.Instance(), RingingTimer.Instance());
+		assertSame(IdleTimer.getInstance(), IdleTimer.getInstance());
+		assertSame(SetTimer.getInstance(), SetTimer.getInstance());
+		assertSame(RunningTimer.getInstance(), RunningTimer.getInstance());
+		assertSame(PausedTimer.getInstance(), PausedTimer.getInstance());
+		assertSame(RingingTimer.getInstance(), RingingTimer.getInstance());
 	}
 
 	@Test
@@ -205,17 +204,17 @@ class TimerTransitionTest {
 		c.up();
 		c.tick(); // RunningTimer with timer = 2
 		c.left(); // go to stopwatch mode
-		assertEquals(Mode.stopwatch, c.currentState.getMode());
+		assertEquals(Mode.stopwatch, c.getCurrentState().getMode());
 		c.tick(); // ticks in stopwatch mode do not affect the timer
 		c.left(); // back to timer mode, through the history state
-		assertSame(RunningTimer.Instance(), c.currentState);
+		assertSame(RunningTimer.getInstance(), c.getCurrentState());
 		assertEquals(2, c.getTimer());
 	}
 
 	@Test
 	void testAllTimerStatesHaveTimerMode() {
-		for (AbstractTimer state : new AbstractTimer[] {IdleTimer.Instance(), SetTimer.Instance(),
-				RunningTimer.Instance(), PausedTimer.Instance(), RingingTimer.Instance()}) {
+		for (AbstractTimer state : new AbstractTimer[] {IdleTimer.getInstance(), SetTimer.getInstance(),
+				RunningTimer.getInstance(), PausedTimer.getInstance(), RingingTimer.getInstance()}) {
 			assertEquals(Mode.timer, state.getMode(), state.getClass().getSimpleName());
 		}
 	}

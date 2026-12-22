@@ -11,14 +11,17 @@ public abstract class ClockState {
 
     private static final Logger LOGGER = Logger.getLogger(ClockState.class.getName());
 
+    // label of a button that has no effect in the current state
+    public static final String UNUSED = "(unused)";
+
     public abstract ClockState left(Context c); // button 1 pressed
     public String getLeftText() { return "change mode"; } // text to display on button 1
 
     public ClockState up(Context c) { return this; } // button 2 pressed (by default do nothing)
-    public String getUpText() { return "(unused)"; } // text to display on button 2
+    public String getUpText() { return UNUSED; } // text to display on button 2
 
     public ClockState right(Context c) { return this; } // button 3 pressed (by default do nothing)
-    public String getRightText() { return "(unused)"; } // text to display on button 3
+    public String getRightText() { return UNUSED; } // text to display on button 3
 
     public abstract String getDisplayString(Context c); // string to be displayed in GUI
     public abstract Mode getMode();

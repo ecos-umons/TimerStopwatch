@@ -10,7 +10,7 @@ import states.timer.AbstractTimer;
  */
 public class Context implements EventListener {
 
-    public ClockState currentState;
+    private ClockState currentState;
 
     // the variables of the Timer composite state
     private int memTimer = 0;
@@ -27,17 +27,24 @@ public class Context implements EventListener {
     private AbstractStopwatch stopwatchHistory;
 
     public Context() {
-        currentState = AbstractTimer.Instance(); // set initial state
-        timerHistory = AbstractTimer.Instance(); // set history state of Timer composite statechart
-        stopwatchHistory = AbstractStopwatch.Instance(); // set history state of Stopwatch composite statechart
+        currentState = AbstractTimer.getInstance(); // set initial state
+        timerHistory = AbstractTimer.getInstance(); // set history state of Timer composite statechart
+        stopwatchHistory = AbstractStopwatch.getInstance(); // set history state of Stopwatch composite statechart
     }
 
     // the events, which are forwarded to the current state
+    @Override
     public void left() { currentState = currentState.left(this); }
+    @Override
     public void up() { currentState = currentState.up(this); }
+    @Override
     public void right() { currentState = currentState.right(this); }
 
     public void tick() { currentState = currentState.doIt(this); }
+
+    public ClockState getCurrentState() {
+        return currentState;
+    }
 
     // the information shown by the user interfaces
     public String getDisplayText() {

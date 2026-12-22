@@ -7,6 +7,7 @@ import java.io.UncheckedIOException;
 import java.util.Locale;
 import java.util.StringJoiner;
 
+import states.ClockState;
 import states.Context;
 
 /**
@@ -28,7 +29,6 @@ public class ConsoleUI {
         + " s or empty line = status, h = help, q = quit";
 
     private static final char BELL = '\u0007';
-    private static final String UNUSED = "(unused)"; // text of a button that has no effect
 
     private final Context c;
     private final PrintStream out;
@@ -55,7 +55,9 @@ public class ConsoleUI {
 
     // add the command and meaning of a button, unless the button is unused
     private static void addButton(StringJoiner buttons, String command, String text) {
-        if (!UNUSED.equals(text)) buttons.add(command + ": " + text);
+        if (!ClockState.UNUSED.equals(text)) {
+            buttons.add(command + ": " + text);
+        }
     }
 
     // handle a single command; returns false if the user wants to quit
@@ -87,7 +89,9 @@ public class ConsoleUI {
             out.println("Invalid number of ticks: " + words[1] + " (should be a positive number)");
             return;
         }
-        for (int i = 0; i < ticks; i++) c.tick();
+        for (int i = 0; i < ticks; i++) {
+            c.tick();
+        }
         printStatus();
     }
 
@@ -96,9 +100,10 @@ public class ConsoleUI {
         out.println("Type h for help, q to quit");
         printStatus();
         try {
-            String line;
-            while ((line = in.readLine()) != null && handle(line)) {
-                // each command has been handled by handle(line)
+            String line = in.readLine();
+            // handle each line, until the user quits or the input ends
+            while (line != null && handle(line)) {
+                line = in.readLine();
             }
         } catch (IOException e) {
             throw new UncheckedIOException(e);

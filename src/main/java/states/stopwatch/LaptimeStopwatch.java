@@ -3,7 +3,7 @@ package states.stopwatch;
 import states.ClockState;
 import states.Context;
 
-public class LaptimeStopwatch extends ActiveStopwatch {
+public final class LaptimeStopwatch extends ActiveStopwatch {
 
     // number of ticks after which we automatically return to the RunningStopwatch state
     // ("after 5 s" in the statechart, where 1 tick = 1 s)
@@ -12,11 +12,11 @@ public class LaptimeStopwatch extends ActiveStopwatch {
     // use Singleton design pattern
     private static final LaptimeStopwatch INSTANCE = new LaptimeStopwatch();
     private LaptimeStopwatch() {} // make constructor invisible to clients
-    public static LaptimeStopwatch Instance() { return INSTANCE; }
+    public static LaptimeStopwatch getInstance() { return INSTANCE; }
 
     @Override
     public ClockState up(Context c) {
-        return transition(c, RunningStopwatch.Instance());
+        return transition(c, RunningStopwatch.getInstance());
     }
     @Override
     public String getUpText() { return "unsplit"; }
@@ -31,7 +31,7 @@ public class LaptimeStopwatch extends ActiveStopwatch {
     protected ClockState doIt(Context c) {
         c.setTotalTime(c.getTotalTime() + 1); // continue incrementing totalTime while displaying lapTime
         c.setLapTimeout(c.getLapTimeout() - 1);
-        if (c.getLapTimeout() == 0) { return transition(c, RunningStopwatch.Instance()); }
+        if (c.getLapTimeout() == 0) { return transition(c, RunningStopwatch.getInstance()); }
         else { return this; }
     }
 

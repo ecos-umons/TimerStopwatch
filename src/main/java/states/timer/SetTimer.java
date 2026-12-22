@@ -3,12 +3,12 @@ package states.timer;
 import states.ClockState;
 import states.Context;
 
-public class SetTimer extends AbstractTimer {
+public final class SetTimer extends AbstractTimer {
 
     // use Singleton design pattern
     private static final SetTimer INSTANCE = new SetTimer();
     private SetTimer() {} // make constructor invisible to clients
-    public static SetTimer Instance() { return INSTANCE; }
+    public static SetTimer getInstance() { return INSTANCE; }
 
     @Override
     public ClockState left(Context c) {
@@ -31,7 +31,7 @@ public class SetTimer extends AbstractTimer {
 
     @Override
     public ClockState right(Context c) {
-        return transition(c, IdleTimer.Instance());
+        return transition(c, IdleTimer.getInstance());
     }
     @Override
     public String getRightText() { return "done"; }
